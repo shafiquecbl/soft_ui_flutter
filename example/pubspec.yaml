@@ -1,0 +1,15 @@
+name: soft_ui_flutter_example
+description: Interactive reading list using the soft_ui_flutter package.
+publish_to: none
+version: 1.0.0
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.1"
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  soft_ui_flutter:
+    path: ../
+flutter:
+  uses-material-design: true

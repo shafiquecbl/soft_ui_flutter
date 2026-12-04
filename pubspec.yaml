@@ -1,0 +1,47 @@
+name: soft_ui_flutter
+description: Soft Surface light and dark Material themes for Flutter, with configurable corner radius, brand colors, typography and control density.
+homepage: https://github.com/shafiquecbl/soft_ui_flutter
+repository: https://github.com/shafiquecbl/soft_ui_flutter
+issue_tracker: https://github.com/shafiquecbl/soft_ui_flutter/issues
+topics:
+  - material
+  - theme
+  - design-system
+screenshots:
+  - description: Soft Surface for Flutter with scrolling light and dark controls, open menus, a range calendar and a two-action dialog.
+    path: media/theme-preview.gif
+  - description: Static view of the date-range dialog and a two-action confirmation in light and dark.
+    path: media/soft-surface.png
+version: 1.0.0
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.1"
+dependencies:
+  material_ui: ^1.12.0
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/100.ttf
+          weight: 100
+        - asset: assets/fonts/200.ttf
+          weight: 200
+        - asset: assets/fonts/300.ttf
+          weight: 300
+        - asset: assets/fonts/400.ttf
+          weight: 400
+        - asset: assets/fonts/500.ttf
+          weight: 500
+        - asset: assets/fonts/600.ttf
+          weight: 600
+        - asset: assets/fonts/700.ttf
+          weight: 700
+        - asset: assets/fonts/800.ttf
+          weight: 800
+        - asset: assets/fonts/900.ttf
+          weight: 900
