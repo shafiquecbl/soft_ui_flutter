@@ -14,7 +14,7 @@ screenshots:
     path: media/theme-preview.gif
   - description: Static view of the date-range dialog and a two-action confirmation in light and dark.
     path: media/soft-surface.png
-version: 1.0.0
+version: 1.0.1
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.1"

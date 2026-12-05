@@ -60,27 +60,22 @@ import 'foundations/typography.dart';
 
 /// Soft Surface pairs flat cards with rounded controls and coordinated light and dark colors.
 abstract final class SoftSurfaceTheme {
-  static ThemeData light({ThemeSettings? settings}) =>
-      _build(Brightness.light, settings ?? ThemeSettings());
-  static ThemeData dark({ThemeSettings? settings}) =>
-      _build(Brightness.dark, settings ?? ThemeSettings());
+  static ThemeData light({ThemeSettings? settings}) => _build(Brightness.light, settings ?? ThemeSettings());
+  static ThemeData dark({ThemeSettings? settings}) => _build(Brightness.dark, settings ?? ThemeSettings());
 
   /// Neutral circular action on the page surface, as used in gallery app bars.
   static ButtonStyle cardIconButtonStyle(BuildContext context) =>
       cardIconStyle(Theme.of(context).colorScheme);
 
   /// Align the glyph within its 48 dp touch target.
-  static ButtonStyle plainIconButtonStyle([
-    AlignmentDirectional alignment = AlignmentDirectional.center,
-  ]) => plainIconStyle(alignment);
+  static ButtonStyle plainIconButtonStyle([AlignmentDirectional alignment = AlignmentDirectional.center]) =>
+      plainIconStyle(alignment);
 
   /// Pass as the builder of showDatePicker for the compact portrait calendar.
-  static Widget datePickerBuilder(BuildContext context, Widget? child) =>
-      compactDatePicker(context, child);
+  static Widget datePickerBuilder(BuildContext context, Widget? child) => compactDatePicker(context, child);
 
   /// The secondary tab treatment derives from the active primary tab theme.
-  static TabBarThemeData secondaryTabs(ThemeData theme) =>
-      secondaryTabTheme(theme);
+  static TabBarThemeData secondaryTabs(ThemeData theme) => secondaryTabTheme(theme);
 
   static ThemeData _build(Brightness brightness, ThemeSettings settings) {
     final dark = brightness == Brightness.dark;
@@ -91,33 +86,17 @@ abstract final class SoftSurfaceTheme {
         (seed == null
             ? presetColorScheme(brightness)
             : ColorScheme.fromSeed(seedColor: seed, brightness: brightness));
-    final palette = AppColors(
-      colorScheme,
-      isPreset: exactScheme == null && seed == null,
-    );
+    final palette = AppColors(colorScheme, isPreset: exactScheme == null && seed == null);
     final fontFamily = settings.fontFamily ?? themeFontFamily;
     final typography = textTheme(colorScheme, fontFamily, settings.textTheme);
-    final sliders = sliderTheme(
-      colorScheme,
-      typography.labelMedium!,
-      usePresetAccent: palette.isPreset,
-    );
+    final sliders = sliderTheme(colorScheme, typography.labelMedium!, usePresetAccent: palette.isPreset);
     final card = cardTheme(palette);
-    final field = inputDecorationTheme(
-      palette,
-      settings.textTheme,
-      settings.fontFamily,
-    );
+    final field = inputDecorationTheme(palette, settings.textTheme, settings.fontFamily);
     final dropdown = dropdownMenuTheme(palette, typography.titleMedium, field);
     final countdown = dark ? darkCountdownColors : lightCountdownColors;
     final badges = dark ? darkBadgePalette : lightBadgePalette;
     final base = ThemeData(
-      extensions: [
-        countdown,
-        mediaColors,
-        badges,
-        feedbackColors(brightness, badges, countdown),
-      ],
+      extensions: [countdown, mediaColors, badges, feedbackColors(brightness, badges, countdown)],
       fontFamily: fontFamily,
       useMaterial3: true,
       brightness: brightness,
@@ -149,36 +128,18 @@ abstract final class SoftSurfaceTheme {
       chipTheme: chipTheme(palette, typography.labelLarge!),
       segmentedButtonTheme: segmentedButtonTheme(colorScheme),
       toggleButtonsTheme: toggleButtonsTheme(colorScheme),
-      menuButtonTheme: menuButtonTheme(
-        colorScheme,
-        usePairedInk: !palette.isPreset,
-      ),
+      menuButtonTheme: menuButtonTheme(colorScheme, usePairedInk: !palette.isPreset),
       // The painted trailing control sits inside its native touch box.
       listTileTheme: listTileTheme,
       badgeTheme: badgeTheme(colorScheme),
       expansionTileTheme: expansionTileTheme(palette, card),
       tooltipTheme: tooltipTheme(palette, typography),
       snackBarTheme: snackBarTheme(palette, typography, card),
-      navigationDrawerTheme: navigationDrawerTheme(
-        colorScheme,
-        typography,
-        palette.navigationIndicatorInk,
-      ),
-      navigationRailTheme: navigationRailTheme(
-        colorScheme,
-        typography,
-        palette.navigationIndicatorInk,
-      ),
-      navigationBarTheme: navigationBarTheme(
-        colorScheme,
-        typography,
-        palette.navigationIndicatorInk,
-      ),
+      navigationDrawerTheme: navigationDrawerTheme(colorScheme, typography, palette.navigationIndicatorInk),
+      navigationRailTheme: navigationRailTheme(colorScheme, typography, palette.navigationIndicatorInk),
+      navigationBarTheme: navigationBarTheme(colorScheme, typography, palette.navigationIndicatorInk),
       bottomAppBarTheme: bottomAppBarTheme(colorScheme),
-      bottomNavigationBarTheme: bottomNavigationBarTheme(
-        colorScheme,
-        typography,
-      ),
+      bottomNavigationBarTheme: bottomNavigationBarTheme(colorScheme, typography),
       bannerTheme: bannerTheme(colorScheme, typography),
       radioTheme: radioTheme(palette),
       iconButtonTheme: iconButtonTheme(colorScheme),
