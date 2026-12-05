@@ -1,76 +1,79 @@
 # Soft UI for Flutter
 
-**Soft Surface**, the first preset in Soft UI for Flutter, gives an existing Material app a coordinated light and dark finish with two `ThemeData` factories. Soft Surface pairs flat cards on a quiet canvas with rounded controls, a lime primary action and bundled Poppins typography.
+Give standard Flutter Material widgets a shared visual style with one `ThemeData`. **Soft Surface** pairs white cards on a light grey canvas with rounded controls, Poppins typography and a lime primary action. A matching dark theme is included.
 
-![Soft Surface light and dark controls, with open menus, a date range, data table and confirmation dialog](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/v1.0.0/media/theme-preview.gif)
+[![pub.dev version](https://img.shields.io/pub/v/soft_ui_flutter?label=pub.dev&color=426b27)](https://pub.dev/packages/soft_ui_flutter) [![Flutter 3.50.1 or later](https://img.shields.io/badge/Flutter-3.50.1%2B-176689)](https://pub.dev/packages/soft_ui_flutter/versions) [![BSD 3-Clause license](https://img.shields.io/badge/license-BSD_3--Clause-586454)](LICENSE)
 
-## Why we built it
+[Quick start](#quick-start) · [API reference](https://pub.dev/documentation/soft_ui_flutter/latest/) · [Runnable example](example/README.md) · [Support](#support)
 
-Changing a seed color is a quick way to brand a Flutter app. The work usually starts on the next screen. A dropdown opens on a different surface from the menu beside it. The primary button has new corners, but the search field and checkbox still use their old shapes. A dialog looks right in light mode, then its secondary action blends into the background in dark mode. Copying the fix into each screen gives the next design change more places to touch.
+![Soft Surface widget gallery scrolling through light and dark buttons, fields, open menus, a range calendar and dialogs.](media/theme-preview.gif)
 
-Soft Surface puts those decisions in the app theme. Keep building with familiar Material widgets and give new screens the same starting point as the ones you already polished.
+## Why use it?
 
-| When you need to… | What you can do in 1.0 |
-|---|---|
-| Carry a design through an existing app | Apply the preset to `MaterialApp`. Buttons, cards, fields, navigation, menus, pickers and feedback surfaces read their component themes. Existing local styles still take precedence. |
-| Change the brand or square off the controls | Pass one `ThemeSettings` to light and dark. Set the seed, typography or radius once. The same radius reaches supported checkbox faces, menu panels and dialog corners. |
-| Make primary and secondary actions easy to distinguish | Use `FilledButton` for the primary action, `FilledButton.tonal` for a quieter filled action, or `OutlinedButton` for a border-only action. |
-| Make an exception for one feature | Use an ordinary Flutter component theme or `copyWith`. A dense data table can have its own settings while the rest of the app keeps the preset. |
+- **Give a new project a look on day one.** Apply the preset to the `MaterialApp` you already have. Fields, cards, buttons and dialogs inherit a finish designed to work together.
+- **Carry review decisions into every screen.** When a designer asks for tighter corners, change the radius once. New screens inherit that decision too.
+- **Keep the Flutter APIs you know.** The same `TextFormField` validator, checkbox callback and submit handler work under either theme. You can try the preset on a single screen using a local `Theme`.
+- **Give AI-generated screens the same starting point.** Specify what each control does and let it inherit the theme. That gives a second developer or assistant the same colors, typography and control shapes to work with.
 
-The banner shows actual Flutter renders. The expanded dropdown and the paired dialog buttons illustrate how themed controls can be composed. The app still owns its content, state, layout and actions.
+## Same form, two themes
 
-## Install
+![The same collection form under the Flutter starter theme and Soft Surface. Both select My team and toggle Available offline.](media/form-before-after.gif)
 
-Requires Flutter 3.50.1 or later and Dart 3.14 or later in the 3.x series. Use the standalone Material UI library in the app that receives the theme.
+Watch the selected chip, checkbox and Create button. Both sides run the [same form](example/lib/collection_form.dart) with identical validation, callbacks and layout. The left uses the Flutter 3.50.1 starter project's deep-purple seed. The right uses `SoftSurfaceTheme.light()`. The form has no package imports or widget-level styling.
+
+## Quick start
+
+Use Flutter 3.50.1 or later with Dart 3.14 or later in the 3.x series. The preset targets the standalone `material_ui` package.
 
 ```sh
 flutter pub add soft_ui_flutter material_ui
 ```
 
+Set the two themes on your existing app. Here is a minimal, runnable entry point.
+
 ```dart
 import 'package:material_ui/material_ui.dart';
 import 'package:soft_ui_flutter/soft_ui_flutter.dart';
 
-void main() => runApp(MaterialApp(
-  theme: SoftSurfaceTheme.light(),
-  darkTheme: SoftSurfaceTheme.dark(),
-  themeMode: ThemeMode.system,
-  home: Builder(builder: (context) {
-    return Scaffold(
+void main() {
+  runApp(MaterialApp(
+    theme: SoftSurfaceTheme.light(),
+    darkTheme: SoftSurfaceTheme.dark(),
+    themeMode: ThemeMode.system,
+    home: Scaffold(
       body: Center(
-        child: FilledButton(
-          onPressed: () {
-            final today = DateTime.now();
-            showDatePicker(
-              context: context,
-              initialDate: today,
-              firstDate: DateTime(today.year),
-              lastDate: DateTime(today.year + 1, 12, 31),
-              builder: SoftSurfaceTheme.datePickerBuilder,
-            );
-          },
-          child: const Text('Choose a date'),
-        ),
+        child: FilledButton(onPressed: () {}, child: const Text('Continue')),
       ),
-    );
-  }),
-));
+    ),
+  ));
+}
 ```
 
-## Shared settings
+Existing widget-level colors and shapes take precedence. Remove a local override where you want that widget to inherit the preset again.
 
-Both factories accept the same settings. Omit them for the Original preset. A radius of 8 or 4 gives supported controls that corner radius in logical pixels. Zero produces square corners.
+## Change the corners once
+
+Suppose the design review comes back with “less rounded.” Pass the same settings to both theme factories. The field, choices, card, checkbox face and primary button below follow that one decision. The original preset uses shapes suited to each control. Set a number to give supported corners that radius in logical pixels.
+
+![One form cycling through the original preset, 8 dp, 4 dp and square corners.](media/form-radius.gif)
 
 ```dart
-final appearance = ThemeSettings(
-  radius: 8,
-  seedColor: const Color(0xFF6750A4),
-  density: ThemeDensity.compact,
-);
-
-final light = SoftSurfaceTheme.light(settings: appearance);
-final dark = SoftSurfaceTheme.dark(settings: appearance);
+final settings = ThemeSettings(radius: 8);
+final light = SoftSurfaceTheme.light(settings: settings);
+final dark = SoftSurfaceTheme.dark(settings: settings);
 ```
+
+Native radio dots and slider thumbs stay round. Custom painted shapes can opt in through `ThemeGeometry.of(context)`.
+
+## Use it with an AI coding assistant
+
+Give the assistant the flow and the job of each control. For a collection form that might mean a name field, one audience choice, an independent offline setting and a single create action. Your UX guide can help it choose the widgets and their placement. The installed theme supplies the visual finish whenever those controls read their theme.
+
+A short instruction you can reuse:
+
+> Build this flow with standard Material widgets. Use ChoiceChip for the single audience choice, CheckboxListTile for offline access and FilledButton for Create. Inherit colors, type and control shapes from the app theme. Keep field validation and submission behavior in the form.
+
+## Settings reference
 
 | Setting | Effect |
 |---|---|
@@ -102,9 +105,9 @@ For a single subtree use `CardTheme(data: const CardThemeData(), child: ...)` to
 
 ## Try the example
 
-The included `example/` is a runnable reading list. Check off a chapter, switch light and dark, and compare radius settings using the menu. From the example directory, run `flutter pub get` and `flutter run -d chrome`. The package screenshots include a scrolling widget gallery and a still preview.
+Run the [comparison form](example/README.md#compare-the-same-form) with the starter theme, the original preset or a radius value. The included `example/` also has a runnable reading list. Check off a chapter, switch light and dark, and compare radius settings using the menu. From the example directory, run `flutter pub get` and `flutter run -d chrome`. The package screenshots include a scrolling widget gallery and a still preview.
 
-## What we’re exploring next
+## Roadmap
 
 - **Outlined surfaces** and an optional border treatment for teams that prefer more separation between adjacent cards.
 - **Reusable compositions** for patterns that need layout as well as theming, starting with two-action feedback dialogs and search fields.
@@ -112,6 +115,12 @@ The included `example/` is a runnable reading list. Check off a chapter, switch 
 
 These are directions for future releases. Version 1.0 ships the Soft Surface preset, its settings and the runnable example.
 
+## Support
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=171717)](https://buymeacoffee.com/shafique.dev)
+
+If you shipped a screen with Soft UI, a [star on GitHub](https://github.com/shafiquecbl/soft_ui_flutter) or a [like on pub.dev](https://pub.dev/packages/soft_ui_flutter) helps other Flutter developers discover it. To report a widget that looks out of place, [open an issue](https://github.com/shafiquecbl/soft_ui_flutter/issues) with the widget name, theme mode and a small example.
+
 ## License
 
-Package code is licensed under BSD-3-Clause. Bundled Poppins fonts are licensed under the SIL Open Font License 1.1. Both notices are included in the package.
+Package code is licensed under BSD-3-Clause. Bundled Poppins fonts are licensed under the SIL Open Font License 1.1. See the [package license](LICENSE) and [font license](assets/fonts/OFL.txt).

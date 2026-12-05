@@ -3,6 +3,8 @@ description: Soft Surface light and dark Material themes for Flutter, with confi
 homepage: https://github.com/shafiquecbl/soft_ui_flutter
 repository: https://github.com/shafiquecbl/soft_ui_flutter
 issue_tracker: https://github.com/shafiquecbl/soft_ui_flutter/issues
+funding:
+  - https://buymeacoffee.com/shafique.dev
 topics:
   - material
   - theme
