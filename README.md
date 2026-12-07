@@ -1,12 +1,12 @@
 # Soft UI for Flutter
 
-Give an ordinary Flutter form, a busy task queue and the next screen you build the same visual language. Soft UI provides six Material presets in light and dark, shared corners and optional motion. You keep the widget names, validators and callbacks you already use.
+Six light and dark presets for the Material widgets you already use. Set the style once, from a single checkbox to a full task queue.
+
+![Scrolling gallery of real Flutter widgets in Soft Surface light and dark. The two columns cycle through controls, open menus, a calendar, a table and a confirmation dialog.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/theme-preview.gif)
 
 [![pub.dev release](https://img.shields.io/pub/v/soft_ui_flutter?label=pub.dev&color=426b27)](https://pub.dev/packages/soft_ui_flutter) [![GitHub preview 1.2.0](https://img.shields.io/badge/GitHub_preview-1.2.0-253d2d)](https://github.com/shafiquecbl/soft_ui_flutter/tree/v1.2.0) [![Flutter 3.50.1 or newer](https://img.shields.io/badge/Flutter-3.50.1%2B-176689?logo=flutter)](#quick-start)
 
-**[Quick start](#quick-start)　·　[Compare presets](#six-presets-on-the-same-screen)　·　[Component styles](#component-styles)　·　[Motion](#motion)　·　[Run the example](example/README.md)**
-
-![Scrolling gallery of real Flutter widgets in Soft Surface light and dark. The two columns cycle through controls, open menus, a calendar, a table and a confirmation dialog.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/theme-preview.gif)
+**[Quick start](#quick-start) · [Compare presets](#six-presets-on-the-same-screen) · [Component styles](#component-styles) · [Motion](#motion) · [Run the example](example/README.md)**
 
 The banner uses the Soft UI Material import and the Soft Surface theme. [View a still frame](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/soft-surface.png)
 
@@ -33,7 +33,7 @@ Follow the edge of the **Spring campaign handoff** card and the inactive **Revie
 | A card that stands apart through both surface color and a fine edge | **Layered outline** · `layered` |
 | A continuous page where alignment and spacing group the tasks | **Flat** · `flat` |
 
-**[All six full Work screens in light](media/presets-light.webp)　·　[All six in dark](media/presets-dark.webp)**
+**[All six full Work screens in light](media/presets-light.webp) · [All six in dark](media/presets-dark.webp)**
 
 <details>
 <summary>Compare the full screens here</summary>
