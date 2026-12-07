@@ -25,13 +25,13 @@ Watch the selected chip, checkbox and Create button. Both sides run the [same fo
 
 ## Quick start
 
-Use Flutter 3.50.1 or later with Dart 3.14 or later in the 3.x series. The preset targets the standalone `material_ui` package.
+Use Flutter 3.50.1 or later with Dart 3.14 or later in the 3.x series. Add `soft_ui_flutter` as your only UI package dependency. It brings in standalone `material_ui` for you.
 
 ```sh
 flutter pub add soft_ui_flutter
 ```
 
-Set the two themes on your existing app. Here is a minimal, runnable entry point.
+Use `package:soft_ui_flutter/material.dart` as the single Material widget import in your app entry point and each screen. It exports standard widgets such as `MaterialApp` and `Scaffold` alongside the finished controls. Keep writing `Autocomplete()`, `TextField()` and `FilledButton()` by their familiar names. The additional import in this entry point provides the theme factories.
 
 ```dart
 import 'package:soft_ui_flutter/material.dart';
@@ -57,7 +57,7 @@ Existing widget-level colors and shapes take precedence. Remove a local override
 
 | What you want | Import and setup |
 |---|---|
-| Theme existing screens | Keep `package:material_ui/material_ui.dart` and its dependency. Import `SoftSurfaceTheme` from `package:soft_ui_flutter/soft_ui_flutter.dart` where you configure `MaterialApp`. Buttons, cards, colors and type inherit the preset. |
+| Apply only the theme to existing standalone Material screens | Keep `package:material_ui/material_ui.dart` and its dependency. Import `SoftSurfaceTheme` from `package:soft_ui_flutter/soft_ui_flutter.dart` where you configure `MaterialApp`. Buttons, cards, colors and type inherit the preset. |
 | The widget finishes in the scrolling preview | Replace the Material widget import **in each Dart file that builds those controls** with `package:soft_ui_flutter/material.dart`. Keep the same app theme and familiar constructor names. |
 | Motion | Import `package:soft_ui_flutter/motion.dart` where you use an interaction such as `SoftPress` or `SoftCarousel`. |
 
@@ -70,7 +70,7 @@ For example, change this import in the file that builds your search screen:
 
 Your existing `Autocomplete(optionsBuilder: ...)` now gets the Soft UI suggestions panel. The same entry point supplies the sliding pill for `SegmentedButton`, inset menu selections and rounded dropdown chevrons. Nested submenus retain their directional arrow. With the raw Material import, widgets use the SDK implementations and the theme properties they support.
 
-The package re-exports the other Material widgets. Normally one Material import per file is enough. A third-party library resolves widgets through its own imports. For a structured message dialog, use `AlertDialog.message` and supply your title, content and actions.
+If you are migrating from the legacy Flutter SDK import (`package:flutter/material.dart`), migrate the Material ancestors too, starting with `MaterialApp` and `Scaffold`. With Flutter 3.50.1 a standalone Material text field under a legacy scaffold can fail to find its Material ancestor. A third-party library resolves widgets through its own imports. For a structured message dialog, use `AlertDialog.message` and supply your title, content and actions.
 
 ## Change the corners once
 
@@ -133,7 +133,7 @@ Run the [comparison form](example/README.md#compare-the-same-form) with the star
 Version 1.1 includes optional interactions in a separate entry point. They work with either Soft Surface or your existing Material theme and respect the system's reduced-motion preference.
 
 ```dart
-import 'package:material_ui/material_ui.dart';
+import 'package:soft_ui_flutter/material.dart';
 import 'package:soft_ui_flutter/motion.dart';
 
 Widget saveButton(VoidCallback? onSave) => SoftPress(
