@@ -1,4 +1,4 @@
-"""Build a six-frame comparison from the paired Folio Work simulator captures.
+"""Build a smoothly looping comparison from the paired Folio Work simulator captures.
 
 Pass the directory containing <preset>-light.png and <preset>-dark.png plus
 their accessibility bounds in matching JSON files. Requires Pillow.
@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+
+from tour_animation import save_tour
 
 package = Path(__file__).resolve().parents[2]
 captures = Path(sys.argv[1])
@@ -54,5 +56,5 @@ def frame_for(name, caption):
 
 
 frames = [frame_for(name, caption) for name, caption in presets]
-frames[0].save(media / "folio-preset-tour.gif", save_all=True,
-               append_images=frames[1:], duration=2800, loop=0, optimize=True)
+save_tour(frames, media / "folio-preset-tour.gif", header_height=100,
+          background="#172019", holds=[2200] * len(frames))

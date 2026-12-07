@@ -71,9 +71,11 @@ Import `package:soft_ui_flutter/motion.dart` on the screen that needs the intera
 
 ## Component styles
 
-Suppose Studio is nearly right, but you want an outlined **This week** field that opens a softly filled menu. Change **Fields** and **Menus** independently. The primary action keeps its filled treatment. In the comparison below, read across a row to see exactly what changes.
+Suppose Studio is nearly right, but you want an outlined **This week** field that opens a softly filled menu. Change **Fields** and **Menus** independently. The primary action keeps its filled treatment. The tour walks through cards, controls, fields, tabs and open menus. Each group stays in place as its finish changes. Tabs also demonstrate an underline.
 
-[![Close-ups of a task card, filter chips, period and search fields, selected tab and open menu in preset, tonal and outlined finishes.](media/component-styles.webp)](media/component-styles.webp)
+![Folio widgets moving through preset, tonal and outlined finishes, plus an underline for tabs.](media/component-styles.gif)
+
+[Compare all component styles in a still image](media/component-styles.webp)
 
 <details>
 <summary>Which widgets follow each style?</summary>
