@@ -68,7 +68,7 @@ class DropdownButtonFormField<T> extends m.DropdownButtonFormField<T> {
            focusColor: focusColor,
            focusNode: focusNode,
            autofocus: autofocus,
-           dropdownColor: dropdownColor ?? menu.color,
+           dropdownColor: dropdownColor ?? legacyDropdownColor(context),
            decoration: decoration,
            enabled: enabled,
            errorBuilder: errorBuilder,

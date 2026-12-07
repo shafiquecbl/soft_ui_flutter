@@ -15,6 +15,28 @@ void main() {
     final build = brightness == Brightness.dark
         ? AppMaterialTheme.dark
         : AppMaterialTheme.light;
+    test('compact controls inherit their type roles in ${brightness.name}', () {
+      for (final size in [14.0, 19.0]) {
+        final theme = build(settings: ThemeSettings(
+          textTheme: size == 14 ? null : TextTheme(
+            titleSmall: TextStyle(fontSize: size),
+            labelLarge: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ));
+        final labels = [
+          theme.chipTheme.labelStyle!,
+          theme.popupMenuTheme.labelTextStyle!.resolve({})!,
+          theme.segmentedButtonTheme.style!.textStyle!.resolve({})!,
+          theme.menuButtonTheme.style!.textStyle!.resolve({WidgetState.selected})!,
+        ];
+        for (final label in labels) {
+          expect(label.fontSize, size);
+          expect(label.fontWeight, theme.textTheme.labelLarge!.fontWeight);
+        }
+        expect(theme.textTheme.labelLarge!.fontSize, 16);
+        expect(theme.dropdownMenuTheme.textStyle!.fontSize, 16);
+      }
+    });
     for (final seed in [const Color(0xFF843ECF), const Color(0xFF005952)]) {
       test(
         'generated selection, focus and feedback in ${brightness.name} for $seed',

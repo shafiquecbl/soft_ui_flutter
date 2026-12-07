@@ -10,4 +10,5 @@ export 'src/extensions/countdown_colors.dart' show CountdownColors;
 export 'src/foundations/app_radius.dart' show AppRadius;
 export 'src/extensions/feedback_colors.dart' show FeedbackColors;
 export 'src/foundations/theme_geometry.dart' show ThemeGeometry;
-export 'src/foundations/theme_settings.dart' show ThemeSettings, ThemeDensity;
+export 'src/foundations/theme_settings.dart' show ThemeSettings, ThemeDensity, SurfaceStyle, ThemePreset;
+export 'src/components/selection/control_finish.dart' show ControlFinish;

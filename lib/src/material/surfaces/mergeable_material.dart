@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' as m;
 
 import '../../foundations/theme_geometry.dart';
+import 'grouped_list_tiles.dart';
 
 /// Applies the surface radius to exposed slice edges as gaps open or close.
 class MergeableMaterial extends m.MergeableMaterial {
@@ -22,6 +23,10 @@ class _SliceListState extends m.State<MergeableMaterial> {
     final theme = m.Theme.of(context);
     final custom = ThemeGeometry.of(context).radius;
     final radius = m.Radius.circular(custom ?? 16);
+    final cardShape = m.CardTheme.of(context).shape;
+    final edge = cardShape is m.OutlinedBorder
+        ? cardShape.side
+        : m.BorderSide.none;
     final items = widget.children;
     final rtl = m.Directionality.of(context) == m.TextDirection.rtl;
     m.MergeableMaterialItem surface(int i, m.MergeableMaterialItem item) {
@@ -44,16 +49,29 @@ class _SliceListState extends m.State<MergeableMaterial> {
               ? Duration.zero
               : m.kThemeAnimationDuration,
           clipBehavior: m.Clip.antiAlias,
-          color: item.color ?? theme.cardColor,
+          color: item.color ?? m.CardTheme.of(context).color ?? theme.cardColor,
           shape: custom == null
               ? m.RoundedSuperellipseBorder(borderRadius: corners)
               : m.RoundedRectangleBorder(borderRadius: corners),
-          child: m.ListTileTheme(
-            data: m.ListTileTheme.of(context).copyWith(
-              tileColor: m.Colors.transparent,
-              shape: const m.RoundedRectangleBorder(),
+          child: m.DecoratedBox(
+            position: m.DecorationPosition.foreground,
+            decoration: m.BoxDecoration(
+              borderRadius: corners,
+              border: widget.mainAxis == m.Axis.vertical
+                  ? m.Border(
+                      left: edge,
+                      right: edge,
+                      top: start ? edge : m.BorderSide.none,
+                      bottom: end ? edge : m.BorderSide.none,
+                    )
+                  : m.Border(
+                      top: edge,
+                      bottom: edge,
+                      left: (rtl ? end : start) ? edge : m.BorderSide.none,
+                      right: (rtl ? start : end) ? edge : m.BorderSide.none,
+                    ),
             ),
-            child: item.child,
+            child: GroupedListTiles(child: item.child),
           ),
         ),
       );

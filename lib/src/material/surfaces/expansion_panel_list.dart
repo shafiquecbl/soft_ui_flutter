@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart' as m;
 
+import 'grouped_list_tiles.dart';
+
 /// Native expansion behavior inside the same clipped surface as a themed card.
 class ExpansionPanelList extends m.ExpansionPanelList {
   const ExpansionPanelList({
@@ -57,10 +59,19 @@ class _PanelListState extends m.State<ExpansionPanelList> {
             expandIconColor: widget.expandIconColor,
             materialGapSize: widget.materialGapSize,
           );
+    final theme = m.Theme.of(context);
+    final face = m.CardTheme.of(context).color;
+    // The native expansion slices paint their default fill using cardColor.
+    final body = face == null || face == theme.cardColor
+        ? panels
+        : m.Theme(
+            data: theme.copyWith(cardColor: face),
+            child: panels,
+          );
     return m.Card(
       clipBehavior: m.Clip.antiAlias,
       margin: m.EdgeInsets.zero,
-      child: panels,
+      child: GroupedListTiles(child: body),
     );
   }
 }

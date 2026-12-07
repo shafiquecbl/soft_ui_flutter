@@ -5,8 +5,8 @@ import '../../foundations/colors.dart';
 
 BottomSheetThemeData bottomSheetTheme(AppColors colors) => BottomSheetThemeData(
   shape: AppRadius.topShape(24),
-  backgroundColor: colors.card,
-  modalBackgroundColor: colors.card,
+  backgroundColor: colors.overlaySurface,
+  modalBackgroundColor: colors.overlaySurface,
   modalBarrierColor: colors.sheetBarrier,
   elevation: 0,
   modalElevation: 0,

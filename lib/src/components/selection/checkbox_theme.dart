@@ -2,32 +2,35 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../foundations/press_overlay.dart';
 
-CheckboxThemeData checkboxTheme(ColorScheme colors, Color selectedOutline) =>
-    CheckboxThemeData(
-      overlayColor: noPressedOverlay,
-      shape: const _CheckboxCircle(),
-      fillColor: WidgetStateProperty.resolveWith((Set<WidgetState> states) {
-        if (states.contains(WidgetState.disabled)) return null;
-        return states.contains(WidgetState.selected)
-            ? colors.primaryContainer
-            : colors.surfaceContainerLow;
-      }),
-      checkColor: WidgetStateProperty.resolveWith(
-        (Set<WidgetState> states) => states.contains(WidgetState.disabled)
-            ? null
-            : colors.onPrimaryContainer,
-      ),
-      side: WidgetStateBorderSide.resolveWith(
-        (Set<WidgetState> states) => BorderSide(
-          color: states.contains(WidgetState.disabled)
-              ? colors.onSurface.withValues(alpha: .3)
-              : states.contains(WidgetState.selected)
-              ? selectedOutline
-              : colors.outlineVariant,
-          width: 1,
-        ),
-      ),
-    );
+CheckboxThemeData checkboxTheme(
+  ColorScheme colors,
+  Color selectedOutline,
+  Color restingOutline,
+) => CheckboxThemeData(
+  overlayColor: noPressedOverlay,
+  shape: const _CheckboxCircle(),
+  fillColor: WidgetStateProperty.resolveWith((Set<WidgetState> states) {
+    if (states.contains(WidgetState.disabled)) return null;
+    return states.contains(WidgetState.selected)
+        ? colors.primaryContainer
+        : colors.surfaceContainerLow;
+  }),
+  checkColor: WidgetStateProperty.resolveWith(
+    (Set<WidgetState> states) => states.contains(WidgetState.disabled)
+        ? null
+        : colors.onPrimaryContainer,
+  ),
+  side: WidgetStateBorderSide.resolveWith(
+    (Set<WidgetState> states) => BorderSide(
+      color: states.contains(WidgetState.disabled)
+          ? colors.onSurface.withValues(alpha: .3)
+          : states.contains(WidgetState.selected)
+          ? selectedOutline
+          : restingOutline,
+      width: 1,
+    ),
+  ),
+);
 
 /// Expand only the native checkbox face. The check and dash retain their
 /// original size and animation, with more space between mark and border.

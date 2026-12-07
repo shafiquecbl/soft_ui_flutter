@@ -2,10 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'picker_action.dart';
 import '../../foundations/colors.dart';
+import '../../foundations/theme_settings.dart';
 import '../../foundations/app_radius.dart';
 
 TimePickerThemeData timePickerTheme(AppColors palette, TextTheme text) {
   final colors = palette.scheme;
+  final controlSurface = palette.style == SurfaceStyle.soft
+      ? colors.surface
+      : colors.surfaceContainerLow;
   final selectionInk = WidgetStateColor.resolveWith(
     (states) => states.contains(WidgetState.selected)
         ? palette.selectionInk
@@ -14,7 +18,7 @@ TimePickerThemeData timePickerTheme(AppColors palette, TextTheme text) {
   final fill = WidgetStateColor.resolveWith(
     (states) => states.contains(WidgetState.selected)
         ? palette.pickerSelection
-        : colors.surface,
+        : controlSurface,
   );
   final dialInk = WidgetStateColor.resolveWith(
     (states) => states.contains(WidgetState.selected)
@@ -23,7 +27,7 @@ TimePickerThemeData timePickerTheme(AppColors palette, TextTheme text) {
   );
   return TimePickerThemeData(
     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-    backgroundColor: colors.surfaceContainerLow,
+    backgroundColor: palette.overlaySurface,
     elevation: 0,
     shape: AppRadius.r24Shape,
     helpTextStyle: text.titleSmall,
@@ -34,7 +38,7 @@ TimePickerThemeData timePickerTheme(AppColors palette, TextTheme text) {
     dayPeriodTextColor: selectionInk,
     dayPeriodBorderSide: BorderSide.none,
     dayPeriodShape: RoundedRectangleBorder(borderRadius: AppRadius.r16),
-    dialBackgroundColor: colors.surface,
+    dialBackgroundColor: controlSurface,
     dialHandColor: colors.primary,
     dialTextColor: dialInk,
     dialTextStyle: text.titleMedium,

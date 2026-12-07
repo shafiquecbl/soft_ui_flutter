@@ -1,5 +1,5 @@
 name: soft_ui_flutter
-description: Soft Surface light and dark Material themes for Flutter, with opt-in widget finishes, configurable colors and corners, and reusable motion.
+description: Six coordinated light and dark Material presets for Flutter, with adjustable component styles, shared colors and corners, and optional motion.
 homepage: https://github.com/shafiquecbl/soft_ui_flutter
 repository: https://github.com/shafiquecbl/soft_ui_flutter
 issue_tracker: https://github.com/shafiquecbl/soft_ui_flutter/issues
@@ -10,11 +10,13 @@ topics:
   - theme
   - design-system
 screenshots:
-  - description: Soft Surface for Flutter with scrolling light and dark controls, open menus, a range calendar and a two-action dialog.
-    path: media/theme-preview.gif
-  - description: Static view of the date-range dialog and a two-action confirmation in light and dark.
-    path: media/soft-surface.png
-version: 1.1.0
+  - description: The same Folio Work screen in six light presets, showing the task queue, period selector and navigation.
+    path: media/presets-light.webp
+  - description: The six presets in dark mode, showing surface contrast, card edges and selected controls.
+    path: media/presets-dark.webp
+  - description: Cards, controls, fields, tabs and open menus compared across component finishes on the same base theme.
+    path: media/component-styles.webp
+version: 1.2.0
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.1"

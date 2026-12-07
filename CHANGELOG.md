@@ -1,3 +1,11 @@
+## 1.2.0
+
+- Choose a complete light/dark preset with `ThemeSettings(preset: …)`. Soft Surface remains the default. Studio, Outlined, Tonal, Flat and Layered outline offer different combinations of surfaces and control finishes.
+- Apply outlined or tonal finishes to chips and neutral icon actions with `ControlFinish.applyTo`. Primary filled and elevated buttons keep their action roles.
+- Preserve the face of explicitly filled and outlined cards with the Soft UI Material import. Coordinate selected row foregrounds and fills, grouped rows, search focus and open menus across presets.
+- Use 14 sp labels by default for chips, segmented controls, menu commands and Material editing actions. Primary action labels retain their 16 sp default.
+- Add a same-screen visual preset guide, component style recipes and recorded motion previews.
+
 ## 1.1.0
 
 - Add `material.dart`, an opt-in Material import for styled autocomplete results, search headers, dropdown menus, inset tab and segment selections, dialogs, selection controls and editing toolbars.

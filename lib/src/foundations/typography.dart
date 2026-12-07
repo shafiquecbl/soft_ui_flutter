@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 const themeFontFamily = 'packages/soft_ui_flutter/Poppins';
 
+/// Compact controls use the action label face at the small-title size.
+TextStyle compactControlLabel(TextTheme text) =>
+    text.labelLarge!.copyWith(fontSize: text.titleSmall!.fontSize);
+
 TextTheme textTheme(ColorScheme colors, String fontFamily, TextTheme? overrides) {
   final Typography typography = Typography.material2021(platform: defaultTargetPlatform);
   TextTheme base = colors.brightness == Brightness.dark ? typography.white : typography.black;

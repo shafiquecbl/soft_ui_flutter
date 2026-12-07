@@ -21,7 +21,8 @@ class AboutListTile extends material.AboutListTile {
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
     child: ListTile(
-      shape: CardTheme.of(context).shape,
+      shape: const RoundedRectangleBorder(),
+      tileColor: Colors.transparent,
       leading: icon ?? const Icon(Icons.info_outline_rounded),
       title:
           child ??

@@ -120,11 +120,14 @@ class _TrackState extends m.State<TabBar> {
     );
     return m.DecoratedBox(
       decoration: m.ShapeDecoration(
-        color: theme.cardColor,
+        color: theme.colorScheme.surfaceContainerLow,
         shape: ThemeGeometry.of(context).shapeOr(const m.StadiumBorder()),
       ),
       child: widget._secondary
-          ? m.TabBarTheme(data: secondaryTabTheme(theme), child: bar)
+          ? m.TabBarTheme(
+              data: secondaryTabTheme(theme, m.TabBarTheme.of(context)),
+              child: bar,
+            )
           : bar,
     );
   }

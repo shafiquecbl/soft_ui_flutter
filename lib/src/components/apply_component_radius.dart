@@ -11,6 +11,9 @@ ThemeData applyComponentRadius(ThemeData theme, double radius) {
   final corner = Radius.circular(radius);
   final corners = BorderRadius.all(corner);
   final shape = RoundedRectangleBorder(borderRadius: corners);
+  final cardShape = shape.copyWith(
+    side: (theme.cardTheme.shape! as OutlinedBorder).side,
+  );
   final stateShape = WidgetStatePropertyAll<OutlinedBorder>(shape);
 
   ButtonStyle button(ButtonStyle? style) =>
@@ -67,8 +70,12 @@ ThemeData applyComponentRadius(ThemeData theme, double radius) {
     menuButtonTheme: MenuButtonThemeData(
       style: button(theme.menuButtonTheme.style),
     ),
-    popupMenuTheme: theme.popupMenuTheme.copyWith(shape: shape),
-    cardTheme: theme.cardTheme.copyWith(shape: shape),
+    popupMenuTheme: theme.popupMenuTheme.copyWith(
+      shape: shape.copyWith(
+        side: (theme.popupMenuTheme.shape! as OutlinedBorder).side,
+      ),
+    ),
+    cardTheme: theme.cardTheme.copyWith(shape: cardShape),
     dialogTheme: theme.dialogTheme.copyWith(
       shape: shape,
       clipBehavior: Clip.antiAlias,
@@ -78,18 +85,25 @@ ThemeData applyComponentRadius(ThemeData theme, double radius) {
         borderRadius: BorderRadius.vertical(top: corner),
       ),
     ),
-    snackBarTheme: theme.snackBarTheme.copyWith(shape: shape),
+    snackBarTheme: theme.snackBarTheme.copyWith(
+      shape: shape.copyWith(
+        side: (theme.snackBarTheme.shape! as OutlinedBorder).side,
+      ),
+    ),
     tooltipTheme: theme.tooltipTheme.copyWith(
       decoration: tooltip.copyWith(borderRadius: corners),
     ),
-    carouselViewTheme: theme.carouselViewTheme.copyWith(shape: shape),
+    carouselViewTheme: theme.carouselViewTheme.copyWith(shape: cardShape),
     dataTableTheme: table.copyWith(
-      decoration: ShapeDecoration(color: tableDecoration.color, shape: shape),
+      decoration: ShapeDecoration(
+        color: tableDecoration.color,
+        shape: cardShape,
+      ),
     ),
-    listTileTheme: theme.listTileTheme.copyWith(shape: shape),
+    listTileTheme: theme.listTileTheme.copyWith(shape: cardShape),
     expansionTileTheme: theme.expansionTileTheme.copyWith(
-      shape: shape,
-      collapsedShape: shape,
+      shape: cardShape,
+      collapsedShape: cardShape,
       clipBehavior: Clip.antiAlias,
     ),
     appBarTheme: theme.appBarTheme.copyWith(shape: shape),

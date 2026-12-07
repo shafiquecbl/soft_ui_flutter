@@ -1,5 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 
+/// How records are grouped against the page. Control selection keeps its own cue.
+enum SurfaceStyle {
+  /// Quiet page with flat, contrasting cards.
+  soft,
+
+  /// Page-coloured cards with a fine perimeter and neutral filled controls.
+  outlined,
+
+  /// Flat, lightly toned cards on a clean page; floating menus retain an edge.
+  tonal,
+}
+
+/// A fixed composition of surface and component treatments.
+enum ThemePreset {
+  softSurface(SurfaceStyle.soft),
+  studio(SurfaceStyle.outlined),
+  outlined(SurfaceStyle.outlined),
+  tonal(SurfaceStyle.tonal),
+  flat(SurfaceStyle.tonal),
+  layered(SurfaceStyle.soft);
+
+  const ThemePreset(this.surfaceStyle);
+  final SurfaceStyle surfaceStyle;
+}
+
 enum ThemeDensity { comfortable, compact }
 
 /// Inputs shared by the light and dark factories. An explicit scheme takes
@@ -8,6 +33,8 @@ enum ThemeDensity { comfortable, compact }
 final class ThemeSettings {
   ThemeSettings({
     this.radius,
+    SurfaceStyle? surfaceStyle,
+    ThemePreset? preset,
     this.pressFeedback = false,
     this.seedColor,
     this.lightScheme,
@@ -15,7 +42,16 @@ final class ThemeSettings {
     this.fontFamily,
     this.textTheme,
     this.density = ThemeDensity.comfortable,
-  }) {
+  }) : preset =
+           preset ??
+           switch (surfaceStyle) {
+             SurfaceStyle.outlined => ThemePreset.studio,
+             SurfaceStyle.tonal => ThemePreset.tonal,
+             _ => ThemePreset.softSurface,
+           } {
+    if (surfaceStyle != null && surfaceStyle != this.preset.surfaceStyle) {
+      throw ArgumentError('The surfaceStyle must match the selected preset.');
+    }
     final value = radius;
     if (value != null && (!value.isFinite || value < 0)) {
       throw ArgumentError.value(
@@ -42,6 +78,8 @@ final class ThemeSettings {
 
   /// Logical pixels. Null retains each component's original shape.
   final double? radius;
+  final ThemePreset preset;
+  SurfaceStyle get surfaceStyle => preset.surfaceStyle;
   final Color? seedColor;
   final ColorScheme? lightScheme;
   final ColorScheme? darkScheme;

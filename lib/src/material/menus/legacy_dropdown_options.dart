@@ -5,6 +5,20 @@ import 'package:material_ui/material_ui.dart';
 import '../../foundations/app_radius.dart';
 import '../../foundations/theme_geometry.dart';
 
+// Material's legacy route painter accepts a fill and radius, but no side.
+// Use the neighbouring surface tone when its panel would blend into the page.
+Color? legacyDropdownColor(BuildContext context) {
+  final popup = PopupMenuTheme.of(context);
+  final scheme = Theme.of(context).colorScheme;
+  final shape = popup.shape;
+  if (shape is OutlinedBorder &&
+      shape.side.style == BorderStyle.solid &&
+      popup.color == scheme.surface) {
+    return scheme.surfaceContainerLow;
+  }
+  return popup.color;
+}
+
 BorderRadius dropdownRadius(BuildContext context) =>
     switch (PopupMenuTheme.of(context).shape) {
       RoundedSuperellipseBorder(:final borderRadius) ||

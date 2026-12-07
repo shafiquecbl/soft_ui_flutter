@@ -2,11 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'picker_action.dart';
 import '../../foundations/app_radius.dart';
+import '../../foundations/colors.dart';
 
-DatePickerThemeData datePickerTheme(ColorScheme colors, TextTheme text) {
+DatePickerThemeData datePickerTheme(AppColors palette, TextTheme text) {
+  final colors = palette.scheme;
   final header = Color.alphaBlend(
     colors.secondary.withValues(alpha: .10),
-    colors.surfaceContainerLow,
+    palette.overlaySurface,
   );
   final foreground = WidgetStateProperty.resolveWith<Color?>((states) {
     if (states.contains(WidgetState.disabled)) {
@@ -20,7 +22,7 @@ DatePickerThemeData datePickerTheme(ColorScheme colors, TextTheme text) {
     (states) => states.contains(WidgetState.selected) ? colors.primary : null,
   );
   return DatePickerThemeData(
-    backgroundColor: colors.surfaceContainerLow,
+    backgroundColor: palette.overlaySurface,
     elevation: 0,
     shape: AppRadius.r24Shape,
     headerBackgroundColor: header,
@@ -37,7 +39,7 @@ DatePickerThemeData datePickerTheme(ColorScheme colors, TextTheme text) {
     yearForegroundColor: foreground,
     yearBackgroundColor: selection,
     dividerColor: Colors.transparent,
-    rangePickerBackgroundColor: colors.surfaceContainerLow,
+    rangePickerBackgroundColor: palette.overlaySurface,
     rangePickerHeaderBackgroundColor: header,
     rangePickerHeaderForegroundColor: colors.onSurface,
     rangePickerHeaderHeadlineStyle: text.headlineSmall,

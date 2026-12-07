@@ -92,7 +92,7 @@ class _DropdownButtonState<T> extends m.State<DropdownButton<T>> {
       focusColor: widget.focusColor,
       focusNode: widget.focusNode,
       autofocus: widget.autofocus,
-      dropdownColor: widget.dropdownColor ?? popup.color,
+      dropdownColor: widget.dropdownColor ?? legacyDropdownColor(context),
       menuMaxHeight: widget.menuMaxHeight,
       enableFeedback: widget.enableFeedback,
       alignment: widget.alignment,

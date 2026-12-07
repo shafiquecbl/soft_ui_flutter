@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart' as m;
 /// read the ordinary MenuButtonTheme.
 m.ButtonStyle menuTriggerStyle(m.BuildContext context) {
   final row = m.MenuButtonTheme.of(context).style;
-  final fill = m.Theme.of(context).cardColor;
+  final fill = m.Theme.of(context).colorScheme.surfaceContainerLow;
   return m.ButtonStyle(
     backgroundColor: m.WidgetStateProperty.resolveWith(
       (states) => row?.backgroundColor?.resolve(states) ?? fill,

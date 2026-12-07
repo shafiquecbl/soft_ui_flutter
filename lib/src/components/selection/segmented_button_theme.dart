@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'selection_surface.dart';
 
-SegmentedButtonThemeData segmentedButtonTheme(ColorScheme colors) =>
+SegmentedButtonThemeData segmentedButtonTheme(ColorScheme colors, TextStyle label) =>
     SegmentedButtonThemeData(
       style: ButtonStyle(
+        textStyle: WidgetStatePropertyAll(label),
         shape: const WidgetStatePropertyAll(StadiumBorder()),
         side: const WidgetStatePropertyAll(BorderSide.none),
         padding: const WidgetStatePropertyAll(

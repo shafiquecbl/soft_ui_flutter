@@ -6,7 +6,9 @@ import '../../foundations/colors.dart';
 CardThemeData cardTheme(AppColors colors) => CardThemeData(
   clipBehavior: Clip.antiAlias,
   color: colors.card,
-  shape: AppRadius.r16Shape,
+  shape: colors.cardEdge
+      ? AppRadius.r16Shape.copyWith(side: BorderSide(color: colors.scheme.outlineVariant))
+      : AppRadius.r16Shape,
   elevation: 0,
   margin: EdgeInsets.zero,
 );

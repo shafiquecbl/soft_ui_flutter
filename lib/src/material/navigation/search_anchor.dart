@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:material_ui/material_ui.dart' as m;
 
-import '../../components/buttons/icon_button_theme.dart';
+import '../controls/icon_button.dart' as soft;
 import '../../foundations/theme_geometry.dart';
+import '../surfaces/grouped_list_tiles.dart';
 
 /// The bar constructor groups suggestions and adds a distinct back action to the full-screen field.
 class SearchAnchor extends m.SearchAnchor {
@@ -304,11 +305,38 @@ class _ViewLeading extends StatelessWidget {
           bottom: 0,
           width: width,
           child: IgnorePointer(
-            child: DecoratedBox(
-              decoration: ShapeDecoration(
-                color: Theme.of(context).cardColor,
-                shape: ThemeGeometry.of(context).shapeOr(const StadiumBorder()),
-              ),
+            child: Builder(
+              builder: (context) {
+                final theme = Theme.of(context);
+                final fields = theme.inputDecorationTheme;
+                final idleSide =
+                    fields.enabledBorder?.borderSide ?? BorderSide.none;
+                final focusSide = fields.focusedBorder?.borderSide ?? idleSide;
+                final shape = ThemeGeometry.of(context)
+                    .shapeOr(const StadiumBorder());
+                Widget surface(BorderSide side) => DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: fields.fillColor ?? theme.cardColor,
+                    shape: shape.copyWith(side: side),
+                  ),
+                );
+                if (focusSide == idleSide) return surface(idleSide);
+                final controller = context
+                    .findAncestorWidgetOfExactType<m.SearchBar>()
+                    ?.controller;
+                return ListenableBuilder(
+                  listenable: FocusManager.instance,
+                  builder: (_, _) {
+                    final focus = FocusManager.instance.primaryFocus?.context;
+                    final editor = focus
+                        ?.findAncestorWidgetOfExactType<EditableText>();
+                    final focused =
+                        editor != null &&
+                        identical(editor.controller, controller);
+                    return surface(focused ? focusSide : idleSide);
+                  },
+                );
+              },
             ),
           ),
         ),
@@ -317,8 +345,7 @@ class _ViewLeading extends StatelessWidget {
           children: [
             SizedBox.square(
               dimension: back,
-              child: IconButton.filled(
-                style: cardIconStyle(Theme.of(context).colorScheme),
+              child: soft.IconButton.filled(
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 19),
@@ -362,14 +389,16 @@ class _SearchResults extends StatelessWidget {
         if (rows.isNotEmpty)
           Card(
             clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (final (i, row) in rows.indexed) ...[
-                  if (i > 0)
-                    const Divider(height: 1, indent: 16, endIndent: 12),
-                  row,
+            child: GroupedListTiles(
+              child: Column(
+                children: [
+                  for (final (i, row) in rows.indexed) ...[
+                    if (i > 0)
+                      const Divider(height: 1, indent: 16, endIndent: 12),
+                    row,
+                  ],
                 ],
-              ],
+              ),
             ),
           )
         else if (emptyLabel != null)

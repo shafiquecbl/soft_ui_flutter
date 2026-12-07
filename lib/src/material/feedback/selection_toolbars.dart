@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:material_ui/material_ui.dart' as material;
 
 import '../../foundations/theme_geometry.dart';
+import '../../foundations/typography.dart' show compactControlLabel;
 
 class TextSelectionToolbar extends material.TextSelectionToolbar {
   const TextSelectionToolbar({
@@ -17,12 +18,17 @@ class TextSelectionToolbar extends material.TextSelectionToolbar {
       material.TextSelectionToolbar.kToolbarContentDistanceBelow;
 }
 
-Widget _mobileSurface(BuildContext context, Widget child) => Material(
-  color: Theme.of(context).cardColor,
-  shape: ThemeGeometry.of(context).shapeOr(const StadiumBorder()),
-  clipBehavior: Clip.antiAlias,
-  child: child,
-);
+Widget _mobileSurface(BuildContext context, Widget child) {
+  final popup = PopupMenuTheme.of(context);
+  final shape = popup.shape;
+  final side = shape is OutlinedBorder ? shape.side : BorderSide.none;
+  return Material(
+    color: popup.color ?? Theme.of(context).cardColor,
+    shape: ThemeGeometry.of(context).shapeOr(StadiumBorder(side: side)),
+    clipBehavior: Clip.antiAlias,
+    child: child,
+  );
+}
 
 class TextSelectionToolbarTextButton
     extends material.TextSelectionToolbarTextButton {
@@ -43,7 +49,7 @@ class TextSelectionToolbarTextButton
       padding: padding,
       minimumSize: const Size.square(kMinInteractiveDimension),
       foregroundColor: Theme.of(context).colorScheme.onSurface,
-      textStyle: Theme.of(context).textTheme.labelLarge,
+      textStyle: compactControlLabel(Theme.of(context).textTheme),
       shape: const RoundedRectangleBorder(),
     ),
     onPressed: onPressed,
@@ -73,7 +79,7 @@ class DesktopTextSelectionToolbarButton
         alignment: AlignmentDirectional.centerStart,
         padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
         foregroundColor: Theme.of(context).colorScheme.onSurface,
-        textStyle: Theme.of(context).textTheme.labelLarge,
+        textStyle: compactControlLabel(Theme.of(context).textTheme),
         minimumSize: const Size(kMinInteractiveDimension, 36),
         shape: ThemeGeometry.of(context).shapeOr(const StadiumBorder()),
       ),

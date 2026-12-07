@@ -3,6 +3,10 @@ library;
 
 export 'package:material_ui/material_ui.dart'
     hide
+        Card,
+        Drawer,
+        NavigationDrawer,
+        ExpansionTile,
         SegmentedButton,
         MaterialButton,
         RawMaterialButton,
@@ -55,6 +59,10 @@ export 'package:material_ui/material_ui.dart'
         Scrollbar;
 
 export 'src/material/autocomplete.dart' show Autocomplete;
+export 'src/material/surfaces/card.dart' show Card;
+export 'src/material/surfaces/expansion_tile.dart' show ExpansionTile;
+export 'src/material/navigation/drawer.dart' show Drawer;
+export 'src/material/navigation/navigation_drawer.dart' show NavigationDrawer;
 export 'src/material/navigation/tab_bar.dart' show TabBar;
 export 'src/material/navigation/stepper.dart' show Stepper;
 export 'src/material/navigation/search_anchor.dart' show SearchAnchor;

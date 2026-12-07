@@ -4,11 +4,7 @@ import '../../foundations/spacing.dart';
 
 import '../../foundations/colors.dart';
 
-InputDecorationTheme inputDecorationTheme(
-  AppColors colors,
-  TextTheme? overrides,
-  String? fontFamily,
-) {
+InputDecorationTheme inputDecorationTheme(AppColors colors, TextTheme? overrides, String? fontFamily) {
   final error = colors.fieldError;
   final label = TextStyle(
     fontSize: 14,
@@ -18,25 +14,21 @@ InputDecorationTheme inputDecorationTheme(
     fontSize: 12,
     fontFamily: fontFamily,
   ).merge(overrides?.bodySmall).copyWith(color: error);
-  const OutlineInputBorder field = OutlineInputBorder(
-    borderRadius: BorderRadius.all(Radius.circular(32)),
-    borderSide: BorderSide.none,
+  final field = OutlineInputBorder(
+    borderRadius: const BorderRadius.all(Radius.circular(32)),
+    borderSide: colors.outlined ? BorderSide(color: colors.scheme.outlineVariant) : BorderSide.none,
   );
-  final OutlineInputBorder invalid = field.copyWith(
-    borderSide: BorderSide(color: error, width: 1.5),
-  );
+  final OutlineInputBorder invalid = field.copyWith(borderSide: BorderSide(color: error, width: 1.5));
 
   return InputDecorationTheme(
     floatingLabelBehavior: FloatingLabelBehavior.auto,
     filled: true,
-    fillColor: colors.card,
+    fillColor: colors.fieldSurface,
     contentPadding: fieldContentInset,
     border: field,
     enabledBorder: field,
     disabledBorder: field,
-    focusedBorder: field.copyWith(
-      borderSide: BorderSide(color: colors.fieldFocus, width: 1.5),
-    ),
+    focusedBorder: field.copyWith(borderSide: BorderSide(color: colors.fieldFocus, width: 1.5)),
     errorBorder: invalid,
     focusedErrorBorder: invalid,
     errorStyle: errorStyle,
@@ -45,13 +37,9 @@ InputDecorationTheme inputDecorationTheme(
   );
 }
 
-InputDecorationThemeData fieldRadius(
-  InputDecorationThemeData fields,
-  BorderRadius corners,
-) {
-  InputBorder? border(InputBorder? original) => original is OutlineInputBorder
-      ? original.copyWith(borderRadius: corners)
-      : original;
+InputDecorationThemeData fieldRadius(InputDecorationThemeData fields, BorderRadius corners) {
+  InputBorder? border(InputBorder? original) =>
+      original is OutlineInputBorder ? original.copyWith(borderRadius: corners) : original;
 
   return fields.copyWith(
     border: border(fields.border),

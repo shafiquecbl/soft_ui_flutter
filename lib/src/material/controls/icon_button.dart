@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' as material;
 
 import '../../components/buttons/icon_button_theme.dart';
+import '../../extensions/neutral_icon_theme.dart';
 
 /// Material icon actions with a compact plain glyph, card fill, or outlined card.
 class IconButton extends material.IconButton {
@@ -130,13 +131,18 @@ class IconButton extends material.IconButton {
   material.Widget build(material.BuildContext context) {
     final colors = material.Theme.of(context).colorScheme;
     final inherited = material.IconButtonTheme.of(context);
+    final neutral = material.Theme.of(context)
+        .extension<NeutralIconTheme>()
+        ?.style;
     final defaults = switch (_kind) {
       _IconKind.plain => plainIconStyle(
         material.AlignmentDirectional.centerStart,
       ),
-      _IconKind.filled => cardIconStyle(colors),
+      _IconKind.filled =>
+        neutral?.merge(cardIconStyle(colors)) ?? cardIconStyle(colors),
       _IconKind.tonal => const material.ButtonStyle(),
       _IconKind.outlined => cardIconStyle(colors).copyWith(
+        backgroundColor: neutral?.backgroundColor,
         side: material.WidgetStateProperty.resolveWith(
           (states) => material.BorderSide(
             color: states.contains(material.WidgetState.selected)

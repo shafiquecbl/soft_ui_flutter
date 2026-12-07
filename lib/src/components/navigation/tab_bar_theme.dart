@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../foundations/theme_geometry.dart';
 
 /// Flutter uses the same tab theme for both TabBar constructors.
-TabBarThemeData secondaryTabTheme(ThemeData theme) {
+TabBarThemeData secondaryTabTheme(
+  ThemeData theme, [
+  TabBarThemeData? inherited,
+]) {
   final colors = theme.colorScheme;
   final fill = theme.brightness == Brightness.dark
       ? Color.alphaBlend(
@@ -11,12 +14,20 @@ TabBarThemeData secondaryTabTheme(ThemeData theme) {
           colors.secondaryContainer,
         )
       : colors.secondaryContainer;
-  return theme.tabBarTheme.copyWith(
-    labelColor: colors.onSecondaryContainer,
-    indicator: ShapeDecoration(
-      color: fill,
-      shape: ThemeGeometry.ofTheme(theme).shapeOr(const StadiumBorder()),
-    ),
+  final tabs = inherited ?? theme.tabBarTheme;
+  final presetShape = ThemeGeometry.ofTheme(theme)
+      .shapeOr(const StadiumBorder());
+  final presetIndicator = ShapeDecoration(
+    color: colors.primaryContainer,
+    shape: presetShape,
+  );
+  return tabs.copyWith(
+    labelColor: tabs.labelColor == colors.onPrimaryContainer
+        ? colors.onSecondaryContainer
+        : tabs.labelColor,
+    indicator: tabs.indicator == presetIndicator
+        ? ShapeDecoration(color: fill, shape: presetShape)
+        : tabs.indicator,
   );
 }
 

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart' as material;
 import 'dialog_message.dart';
 
 /// A Material alert with equal action widths when the caller supplies a pair
-/// of filled buttons. The caller chooses their variants, callbacks and labels.
+/// of filled buttons or an outlined secondary with a filled primary. The caller chooses their variants, callbacks and labels.
 class AlertDialog extends material.AlertDialog {
   const AlertDialog({
     super.key,
@@ -95,7 +95,9 @@ class AlertDialog extends material.AlertDialog {
     final original = actions;
     if (original == null ||
         original.length != 2 ||
-        original.any((action) => action is! FilledButton) ||
+        original.last is! FilledButton ||
+        (original.first is! FilledButton &&
+            original.first is! OutlinedButton) ||
         actionsOverflowAlignment != null ||
         actionsOverflowButtonSpacing != null ||
         actionsOverflowDirection != null ||
