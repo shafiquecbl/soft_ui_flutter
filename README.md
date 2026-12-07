@@ -1,28 +1,33 @@
 # Soft UI for Flutter
 
-Six light and dark presets for the Material widgets you already use. Set the style once, from a single checkbox to a full task queue.
+Style the Material widgets you already use. Pick a preset for the whole app, then add motion to the moments people touch, open, change or retry.
 
 ![Scrolling gallery of real Flutter widgets in Soft Surface light and dark. The two columns cycle through controls, open menus, a calendar, a table and a confirmation dialog.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/theme-preview.gif)
 
 [![pub.dev release](https://img.shields.io/pub/v/soft_ui_flutter?label=pub.dev&color=426b27)](https://pub.dev/packages/soft_ui_flutter) [![GitHub preview 1.2.0](https://img.shields.io/badge/GitHub_preview-1.2.0-253d2d)](https://github.com/shafiquecbl/soft_ui_flutter/tree/v1.2.0) [![Flutter 3.50.1 or newer](https://img.shields.io/badge/Flutter-3.50.1%2B-176689?logo=flutter)](#quick-start)
 
-**[Quick start](#quick-start) · [Compare presets](#six-presets-on-the-same-screen) · [Component styles](#component-styles) · [Motion](#motion) · [Run the example](example/README.md)**
+**[Quick start](#quick-start) · [Compare presets](#six-presets-on-the-same-screen) · [Component styles](#component-styles) · [Explore motion](#motion) · [Run the example](example/README.md)**
 
-The banner uses the Soft UI Material import and the Soft Surface theme. [View a still frame](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/soft-surface.png)
+Soft Surface in light and dark · built with the Soft UI Material import. [View a still frame](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/soft-surface.png)
 
 ## Same form, two themes
 
-A starter project gives you a working form. The styling work usually comes next, one button, field and dialog at a time. Here the same form runs twice. Watch the **My team** chip, the **Available offline** checkbox and the **Create** button. Only the app theme changes.
+Watch the **My team** chip, the checkbox and **Create**. Both forms run identical Flutter code. Changing the app theme carries the new finish through all three controls.
 
 ![One collection form running side by side under the Flutter starter theme and Soft Surface. The same chip and checkbox are selected on both sides.](media/form-before-after.gif)
 
-The form itself has no Soft UI import or local decoration. Both sides use the same validation and submit handler. The theme handles shared color, typography and shapes. For details Flutter leaves to a widget, such as an autocomplete suggestions panel, use the package’s Material import. [Read the form](example/lib/collection_form.dart) · [Run the comparison](example/README.md#compare-the-same-form) · [Choose the right import](#which-import-should-i-use)
+The form keeps its validators and callbacks. Its color, type and shapes come from the theme. The package’s Material import adds the widget-specific finishes shown in the banner. [Read the form](example/lib/collection_form.dart) · [Run the comparison](example/README.md#compare-the-same-form) · [Choose the right import](#which-import-should-i-use)
 
 ## Six presets on the same screen
 
 Follow the edge of the **Spring campaign handoff** card and the inactive **Review** filter. Folio keeps the task, progress and selection fixed as the preset changes. Each frame pairs the light and dark appearances.
 
 ![The same Folio task and filters cycle through Soft Surface, Tonal, Studio, Outlined, Layered outline and Flat in light and dark.](media/folio-preset-tour.gif)
+
+**[All six full Work screens in light](media/presets-light.webp) · [All six in dark](media/presets-dark.webp)**
+
+<details>
+<summary>Compare the full screens and choose a preset</summary>
 
 | If you want… | Start with |
 |---|---|
@@ -33,16 +38,69 @@ Follow the edge of the **Spring campaign handoff** card and the inactive **Revie
 | A card that stands apart through both surface color and a fine edge | **Layered outline** · `layered` |
 | A continuous page where alignment and spacing group the tasks | **Flat** · `flat` |
 
-**[All six full Work screens in light](media/presets-light.webp) · [All six in dark](media/presets-dark.webp)**
-
-<details>
-<summary>Compare the full screens here</summary>
-
 ![Full Folio Work screen under all six light presets](media/presets-light.webp)
 
 ![Full Folio Work screen under all six dark presets](media/presets-dark.webp)
 
 </details>
+
+## Motion
+
+Press a button, change a target or retry a request. These six small Flutter examples use the public motion API. Open a preview to read the Dart that drives it.
+
+<a href="example/lib/motion/press.dart"><img src="media/motion/press.gif" width="330" alt="The Save button compresses under a press, releases and confirms that the record was saved."></a>
+<a href="example/lib/motion/progress.dart"><img src="media/motion/progress.gif" width="330" alt="Changing weeks moves one value from 32 to 84 percent. The number and progress ring follow it together."></a>
+<a href="example/lib/motion/expand.dart"><img src="media/motion/expand.gif" width="330" alt="An album sleeve opens into its detail route. On back, the cover and title return to the same card."></a>
+<a href="example/lib/motion/list.dart"><img src="media/motion/list.gif" width="330" alt="Encore is inserted between two tracks and removed again. The surrounding rows move into place."></a>
+<a href="example/lib/motion/reveal.dart"><img src="media/motion/reveal.gif" width="330" alt="Session credits open in reading order, then collapse back into the same row."></a>
+<a href="example/lib/motion/recovery.dart"><img src="media/motion/recovery.gif" width="330" alt="Twelve saved tracks stay visible during sync and connection loss. Retry runs again and returns fourteen tracks."></a>
+
+**[Try the six interactions locally](example/README.md#try-the-motion-studies) · [Browse all 16 APIs](doc/motion.md)**
+
+Import `package:soft_ui_flutter/motion.dart` on the screen that needs the interaction. Your button owns its callback, your list owns its items and your request owns retry. The motion widgets respect the system’s reduced-motion setting.
+
+<details>
+<summary>See the same APIs in the Folio Work screen</summary>
+
+| Filter the task queue | Change the activity period |
+|---|---|
+| ![Task rows reposition as the filter changes](media/task-filter.gif) | ![The weekly arc and number move to the new period](media/activity-period.gif) |
+| `SoftAnimatedList` tracks rows by ID. | `SoftAnimatedValue` drives both the label and the arc. |
+
+</details>
+
+## Component styles
+
+Suppose Studio is nearly right, but you want an outlined **This week** field that opens a softly filled menu. Change **Fields** and **Menus** independently. The primary action keeps its filled treatment. In the comparison below, read across a row to see exactly what changes.
+
+[![Close-ups of a task card, filter chips, period and search fields, selected tab and open menu in preset, tonal and outlined finishes.](media/component-styles.webp)](media/component-styles.webp)
+
+<details>
+<summary>Which widgets follow each style?</summary>
+
+| Group | What follows the choice |
+|---|---|
+| **Cards** | Ordinary cards, standalone list rows, expansion surfaces, carousels and tables. Explicit filled and outlined cards keep their roles. |
+| **Controls** | Chips and neutral filled icon actions. Primary buttons, plain icon buttons, checkboxes and switches keep their own treatments. |
+| **Fields** | Inputs, search and the closed dropdown. Focus and error remain distinct states. |
+| **Tabs** | The selected primary and secondary indicator, including an underline option. |
+| **Menus** | Open dropdown, popup, autocomplete and nested panels. Legacy dropdown routes expose a fill and radius. |
+
+</details>
+
+Folio implements the five selectors in an **example recipe**. Use it as a starting point for your own viewer, or apply just the subtheme you need. [Folio style recipe](example/lib/folio_styles.dart) · [Package theme settings and overrides](doc/theme.md)
+
+### Set the corners once
+
+A design review asks for tighter corners. Pass `ThemeSettings(radius: 8)` to both theme factories. Watch the card, field, checkbox and button change together. Radio dots and slider thumbs keep their circular geometry.
+
+![The same form cycling through the original corner shapes, 8 dp, 4 dp and square](media/form-radius.gif)
+
+### Building screens with an AI assistant
+
+Give the assistant the interaction and the widget roles. The installed theme carries the visual decisions to each new screen. For the form above, this is enough direction:
+
+> Use the Soft UI Material import. Use a ChoiceChip for the audience, a CheckboxListTile for offline access and a FilledButton for Create. Inherit the app’s typography, colors and corners. Keep validation in the form.
 
 ## Quick start
 
@@ -98,45 +156,6 @@ Use **one Material widget import per screen**. Soft UI brings in standalone `mat
 Start with the Material ancestors, including `MaterialApp` and `Scaffold`, when migrating from `package:flutter/material.dart`. A standalone Material field under a legacy scaffold can fail to find its Material ancestor. Third-party libraries resolve widgets through their own imports. Explicit widget colors and shapes take precedence over the theme. [Settings and override examples](doc/theme.md)
 
 </details>
-
-## Component styles
-
-Suppose Studio is nearly right, but you want an outlined **This week** field that opens a softly filled menu. Change **Fields** and **Menus** independently. The primary action keeps its filled treatment. In the comparison below, read across a row to see exactly what changes.
-
-[![Close-ups of a task card, filter chips, period and search fields, selected tab and open menu in preset, tonal and outlined finishes.](media/component-styles.webp)](media/component-styles.webp)
-
-| Group | What follows the choice |
-|---|---|
-| **Cards** | Ordinary cards, standalone list rows, expansion surfaces, carousels and tables. Explicit filled and outlined cards keep their roles. |
-| **Controls** | Chips and neutral filled icon actions. Primary buttons, plain icon buttons, checkboxes and switches keep their own treatments. |
-| **Fields** | Inputs, search and the closed dropdown. Focus and error remain distinct states. |
-| **Tabs** | The selected primary and secondary indicator, including an underline option. |
-| **Menus** | Open dropdown, popup, autocomplete and nested panels. Legacy dropdown routes expose a fill and radius. |
-
-Folio implements the five selectors in an **example recipe**. Use it as a starting point for your own viewer, or apply just the subtheme you need. [Folio style recipe](example/lib/folio_styles.dart) · [Package theme settings and overrides](doc/theme.md)
-
-### Set the corners once
-
-A design review asks for tighter corners. Pass `ThemeSettings(radius: 8)` to both theme factories. Watch the card, field, checkbox and button change together. Radio dots and slider thumbs keep their circular geometry.
-
-![The same form cycling through the original corner shapes, 8 dp, 4 dp and square](media/form-radius.gif)
-
-### Building screens with an AI assistant
-
-Give the assistant the interaction and the widget roles. The installed theme carries the visual decisions to each new screen. For the form above, this is enough direction:
-
-> Use the Soft UI Material import. Use a ChoiceChip for the audience, a CheckboxListTile for offline access and a FilledButton for Create. Inherit the app’s typography, colors and corners. Keep validation in the form.
-
-## Motion
-
-A filter change should help someone see which tasks stayed. A period change should keep the number and its graph in step. These loops come from those interactions in Folio.
-
-| Filter the task queue | Change the activity period |
-|---|---|
-| [![Task rows entering and leaving as the filter changes](media/task-filter.gif)](media/task-filter.gif) | [![The arc and percentage moving together as the period changes](media/activity-period.gif)](media/activity-period.gif) |
-| `SoftAnimatedList` tracks rows by a stable ID. | `SoftAnimatedValue` drives the label and the arc from the same value. |
-
-Add motion where you need it with `package:soft_ui_flutter/motion.dart`. The 16 interactions also cover press feedback, card expansion, paging, dragging and holds. They respect the system’s reduced-motion preference. [Interaction guide and code examples](doc/motion.md)
 
 ## Support
 

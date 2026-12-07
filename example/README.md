@@ -17,3 +17,14 @@ flutter run -d chrome -t lib/form_comparison.dart --dart-define=FORM_STYLE=8
 ```
 
 Use `4` or `0` for the other two radius previews.
+
+## Try the motion studies
+
+From the current GitHub checkout, run these commands in the `example` directory.
+
+```sh
+flutter pub get
+flutter run -d chrome -t lib/motion_gallery.dart
+```
+
+Pick a study to interact with it. Hold and release **Save to library**, change weeks, open an album and go back, add an encore, or tap **Session credits**. **Sync library** simulates a failed refresh while keeping the saved tracks on screen. Tap **Retry** to complete the sync. Each study has its own [Dart source](lib/motion).
