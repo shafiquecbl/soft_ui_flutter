@@ -1,57 +1,52 @@
 # Soft UI for Flutter
 
-Give your existing Material screens a coherent design from the first build. Choose one of six light and dark presets, keep your Flutter constructors and callbacks, and change supported corners across the app with a single setting.
+Give an ordinary Flutter form, a busy task queue and the next screen you build the same visual language. Soft UI provides six Material presets in light and dark, shared corners and optional motion. You keep the widget names, validators and callbacks you already use.
 
-[![pub.dev version](https://img.shields.io/pub/v/soft_ui_flutter?label=pub.dev&color=426b27)](https://pub.dev/packages/soft_ui_flutter) [![Flutter 3.50.1 or later](https://img.shields.io/badge/Flutter-3.50.1%2B-176689)](https://pub.dev/packages/soft_ui_flutter/versions) [![BSD 3-Clause license](https://img.shields.io/badge/license-BSD_3--Clause-586454)](LICENSE)
+[![pub.dev release](https://img.shields.io/pub/v/soft_ui_flutter?label=pub.dev&color=426b27)](https://pub.dev/packages/soft_ui_flutter) [![GitHub preview 1.2.0](https://img.shields.io/badge/GitHub_preview-1.2.0-253d2d)](https://github.com/shafiquecbl/soft_ui_flutter/tree/v1.2.0) [![Flutter 3.50.1 or newer](https://img.shields.io/badge/Flutter-3.50.1%2B-176689?logo=flutter)](#quick-start)
 
-[Quick start](#quick-start) · [Compare presets](#six-presets-on-the-same-screen) · [Component styles](#component-styles) · [Motion](#motion) · [Support](#support)
+**[Quick start](#quick-start)　·　[Compare presets](#six-presets-on-the-same-screen)　·　[Component styles](#component-styles)　·　[Motion](#motion)　·　[Run the example](example/README.md)**
 
-![The same collection form using the starter theme and Soft Surface. The chip, checkbox and primary action inherit their appearance.](media/form-before-after.gif)
+![Scrolling gallery of real Flutter widgets in Soft Surface light and dark. The two columns cycle through controls, open menus, a calendar, a table and a confirmation dialog.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/theme-preview.gif)
 
-Both forms run the same validation, layout and callbacks. The left uses the starter theme. The right changes only the app theme. [Form source](example/lib/collection_form.dart) · [Scrolling widget gallery (GIF, 1.8 MiB)](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/v1.2.0/media/theme-preview.gif)
+The banner uses the Soft UI Material import and the Soft Surface theme. [View a still frame](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/soft-surface.png)
 
-## Why use it?
+## Same form, two themes
 
-- **Give a new project a look on day one.** Apply the preset to the `MaterialApp` you already have. Fields, cards, buttons and dialogs inherit a finish designed to work together.
-- **Carry review decisions into every screen.** When a designer asks for tighter corners, change the radius once. New screens inherit that decision too.
-- **Keep the Flutter APIs you know.** The same `TextFormField` validator, checkbox callback and submit handler work under either theme. You can try the preset on a single screen using a local `Theme`.
-- **Give AI-generated screens the same starting point.** Specify what each control does and let it inherit the theme. That gives a second developer or assistant the same colors, typography and control shapes to work with.
+A starter project gives you a working form. The styling work usually comes next, one button, field and dialog at a time. Here the same form runs twice. Watch the **My team** chip, the **Available offline** checkbox and the **Create** button. Only the app theme changes.
+
+![One collection form running side by side under the Flutter starter theme and Soft Surface. The same chip and checkbox are selected on both sides.](media/form-before-after.gif)
+
+The form itself has no Soft UI import or local decoration. Both sides use the same validation and submit handler. The theme handles shared color, typography and shapes. For details Flutter leaves to a widget, such as an autocomplete suggestions panel, use the package’s Material import. [Read the form](example/lib/collection_form.dart) · [Run the comparison](example/README.md#compare-the-same-form) · [Choose the right import](#which-import-should-i-use)
 
 ## Six presets on the same screen
 
-Folio shows the same Work queue, selected filter, progress and weekly period in each capture. Follow the task card edge, the idle filter and the period field as you compare.
+Follow the edge of the **Spring campaign handoff** card and the inactive **Review** filter. Folio keeps the task, progress and selection fixed as the preset changes. Each frame pairs the light and dark appearances.
 
-[![Folio Work in the six light presets](media/presets-light.webp)](media/presets-light.webp)
-[![Folio Work in the six dark presets](media/presets-dark.webp)](media/presets-dark.webp)
+![The same Folio task and filters cycle through Soft Surface, Tonal, Studio, Outlined, Layered outline and Flat in light and dark.](media/folio-preset-tour.gif)
 
-| `ThemePreset` | What you see |
+| If you want… | Start with |
 |---|---|
-| `softSurface` | White records on a pale grey page, with rounded controls. |
-| `studio` | Fine borders on records and fields, with softly filled filter chips. |
-| `outlined` | Fine edges extend to idle chips and neutral icon actions. Primary actions stay filled. |
-| `tonal` | Pale grey records on a white page. Surface contrast groups the content. |
-| `flat` | Ordinary records share the canvas. Folio also removes their extra content inset. |
-| `layered` | Contrasting card surfaces with a fine perimeter. |
+| White cards on a light grey canvas | **Soft Surface** · `softSurface` |
+| Light grey cards on a white canvas | **Tonal** · `tonal` |
+| Fine card borders with softly filled filters | **Studio** · `studio` |
+| Visible edges on cards, idle chips and neutral icon actions | **Outlined** · `outlined` |
+| A card that stands apart through both surface color and a fine edge | **Layered outline** · `layered` |
+| A continuous page where alignment and spacing group the tasks | **Flat** · `flat` |
 
-## Component styles
+**[All six full Work screens in light](media/presets-light.webp)　·　[All six in dark](media/presets-dark.webp)**
 
-This comparison keeps Soft Surface fixed. Each column shows the result of applying the named finish to the same components. Read across one row to compare a single group.
+<details>
+<summary>Compare the full screens here</summary>
 
-[![Cards, filters, the closed period field, selected tab and open period menu in preset, tonal and outlined finishes. The tab also supports underline.](media/component-styles.webp)](media/component-styles.webp)
+![Full Folio Work screen under all six light presets](media/presets-light.webp)
 
-| Change | What follows |
-|---|---|
-| Cards | Ordinary card surfaces, standalone list rows, expansion surfaces, carousel items and table surfaces. Explicitly filled and outlined cards retain their faces. |
-| Controls | Filter and choice chips, other chip variants and neutral filled icon actions. Plain icons, primary buttons, checkboxes and switches retain their own roles. |
-| Fields | Inputs, search and the **closed** dropdown. Focus and validation have separate states. |
-| Tabs | The selected primary and secondary tab indicator. Choose tonal, outlined or underline. |
-| Menus | The **open** dropdown, popup, autocomplete and nested menu panels. Legacy dropdown routes support a fill and radius. |
+![Full Folio Work screen under all six dark presets](media/presets-dark.webp)
 
-For example, set **Fields → Outlined** and **Menus → Tonal** for an outlined period selector that opens a softly filled menu. The selectors in Folio use the [example recipe](example/lib/folio_styles.dart). The package also provides `ControlFinish.tonal.applyTo(theme)` and `SoftSurfaceTheme.withCardSurface(...)`. Use ordinary component subthemes for individual changes. [Theme settings](doc/theme.md)
+</details>
 
 ## Quick start
 
-Use Flutter 3.50.1 or later with Dart 3.14 or later in the 3.x series. The six presets on this page are available from the GitHub 1.2.0 tag. Add this dependency to your pubspec to try that version.
+**For the six presets shown here**, use the GitHub 1.2.0 tag with Flutter 3.50.1+ and Dart 3.14+ in the 3.x series. Add this to your pubspec and run `flutter pub get`.
 
 ```yaml
 dependencies:
@@ -61,13 +56,11 @@ dependencies:
       ref: v1.2.0
 ```
 
-Run `flutter pub get`. To install the release currently available on pub.dev, use `flutter pub add soft_ui_flutter`. The package brings in standalone `material_ui`.
-
-Use `package:soft_ui_flutter/material.dart` as the single Material widget import in your app entry point and each screen. It exports standard widgets such as `MaterialApp` and `Scaffold` alongside the finished controls. Keep writing `Autocomplete()`, `TextField()` and `FilledButton()` by their familiar names. The additional import in this entry point provides the theme factories.
+For the published release, use `flutter pub add soft_ui_flutter`. [See the current pub.dev version](https://pub.dev/packages/soft_ui_flutter)
 
 ```dart
 import 'package:soft_ui_flutter/material.dart';
-import 'package:soft_ui_flutter/soft_ui_flutter.dart' show SoftSurfaceTheme, ThemeSettings, ThemePreset;
+import 'package:soft_ui_flutter/soft_ui_flutter.dart';
 
 void main() {
   final settings = ThemeSettings(preset: ThemePreset.studio);
@@ -84,52 +77,75 @@ void main() {
 }
 ```
 
-Existing widget-level colors and shapes take precedence. Remove a local override where you want that widget to inherit the preset again.
+### Which import should I use?
 
-## Which import should I use?
-
-| What you want | Import and setup |
-|---|---|
-| Apply only the theme to existing standalone Material screens | Keep `package:material_ui/material_ui.dart` and its dependency. Import `SoftSurfaceTheme` from `package:soft_ui_flutter/soft_ui_flutter.dart` where you configure `MaterialApp`. Buttons, cards, colors and type inherit the preset. |
-| The widget finishes in the scrolling preview | Replace the Material widget import **in each Dart file that builds those controls** with `package:soft_ui_flutter/material.dart`. Keep the same app theme and familiar constructor names. |
-| Motion | Import `package:soft_ui_flutter/motion.dart` where you use an interaction such as `SoftPress` or `SoftCarousel`. |
-
-For example, change this import in the file that builds your search screen:
+Use **one Material widget import per screen**. Soft UI brings in standalone `material_ui` and re-exports its widgets. A screen that needs the exact gallery finish can switch this one line and continue to call `Autocomplete()`, `DropdownMenu()` and `FilledButton()` by name.
 
 ```diff
 -import 'package:material_ui/material_ui.dart';
 +import 'package:soft_ui_flutter/material.dart';
 ```
 
-Your existing `Autocomplete(optionsBuilder: ...)` now gets the Soft UI suggestions panel. The same entry point supplies the sliding pill for `SegmentedButton`, inset menu selections and rounded dropdown chevrons. Nested submenus retain their directional arrow. With the raw Material import, widgets use the SDK implementations and the theme properties they support.
+| Entry point | Use it for |
+|---|---|
+| `soft_ui_flutter.dart` | Creating the app theme. Existing standalone Material screens inherit the properties their SDK widgets support. |
+| `material.dart` | Building screens with the gallery’s autocomplete panels, sliding segments, menu selections and other widget finishes. |
+| `motion.dart` | Adding an interaction where it serves the task. |
 
-If you are migrating from the legacy Flutter SDK import (`package:flutter/material.dart`), migrate the Material ancestors too, starting with `MaterialApp` and `Scaffold`. With Flutter 3.50.1 a standalone Material text field under a legacy scaffold can fail to find its Material ancestor. A third-party library resolves widgets through its own imports. For a structured message dialog, use `AlertDialog.message` and supply your title, content and actions.
+<details>
+<summary>Migrating from Flutter’s legacy Material import or using local overrides</summary>
 
-## Set the corners once
+Start with the Material ancestors, including `MaterialApp` and `Scaffold`, when migrating from `package:flutter/material.dart`. A standalone Material field under a legacy scaffold can fail to find its Material ancestor. Third-party libraries resolve widgets through their own imports. Explicit widget colors and shapes take precedence over the theme. [Settings and override examples](doc/theme.md)
 
-![One form at the original radius, 8 dp, 4 dp and square](media/form-radius.gif)
+</details>
 
-Pass `ThemeSettings(radius: 8)` to both theme factories. Supported field, card, checkbox, dialog and button shapes follow the same setting. Radios and slider thumbs retain their circular geometry. [Runnable example](example/README.md)
+## Component styles
+
+Suppose Studio is nearly right, but you want an outlined **This week** field that opens a softly filled menu. Change **Fields** and **Menus** independently. The primary action keeps its filled treatment. In the comparison below, read across a row to see exactly what changes.
+
+[![Close-ups of a task card, filter chips, period and search fields, selected tab and open menu in preset, tonal and outlined finishes.](media/component-styles.webp)](media/component-styles.webp)
+
+| Group | What follows the choice |
+|---|---|
+| **Cards** | Ordinary cards, standalone list rows, expansion surfaces, carousels and tables. Explicit filled and outlined cards keep their roles. |
+| **Controls** | Chips and neutral filled icon actions. Primary buttons, plain icon buttons, checkboxes and switches keep their own treatments. |
+| **Fields** | Inputs, search and the closed dropdown. Focus and error remain distinct states. |
+| **Tabs** | The selected primary and secondary indicator, including an underline option. |
+| **Menus** | Open dropdown, popup, autocomplete and nested panels. Legacy dropdown routes expose a fill and radius. |
+
+Folio implements the five selectors in an **example recipe**. Use it as a starting point for your own viewer, or apply just the subtheme you need. [Folio style recipe](example/lib/folio_styles.dart) · [Package theme settings and overrides](doc/theme.md)
+
+### Set the corners once
+
+A design review asks for tighter corners. Pass `ThemeSettings(radius: 8)` to both theme factories. Watch the card, field, checkbox and button change together. Radio dots and slider thumbs keep their circular geometry.
+
+![The same form cycling through the original corner shapes, 8 dp, 4 dp and square](media/form-radius.gif)
+
+### Building screens with an AI assistant
+
+Give the assistant the interaction and the widget roles. The installed theme carries the visual decisions to each new screen. For the form above, this is enough direction:
+
+> Use the Soft UI Material import. Use a ChoiceChip for the audience, a CheckboxListTile for offline access and a FilledButton for Create. Inherit the app’s typography, colors and corners. Keep validation in the form.
 
 ## Motion
 
-| Filtering the task queue | Changing the activity period |
+A filter change should help someone see which tasks stayed. A period change should keep the number and its graph in step. These loops come from those interactions in Folio.
+
+| Filter the task queue | Change the activity period |
 |---|---|
-| ![Real Folio task rows entering and leaving as the filter changes](media/task-filter.gif) | ![Real Folio activity arc and percentage animating to the selected week](media/activity-period.gif) |
-| `SoftAnimatedList` uses stable item IDs. | `SoftAnimatedValue` drives the number and arc together. |
+| [![Task rows entering and leaving as the filter changes](media/task-filter.gif)](media/task-filter.gif) | [![The arc and percentage moving together as the period changes](media/activity-period.gif)](media/activity-period.gif) |
+| `SoftAnimatedList` tracks rows by a stable ID. | `SoftAnimatedValue` drives the label and the arc from the same value. |
 
-Import `package:soft_ui_flutter/motion.dart` on screens that need motion. The 16 interactions include press, reveal, expand-card navigation, holds, paging and drag. [Motion examples and reduced-motion behavior](doc/motion.md)
-
-## Roadmap
-
-The GitHub release includes the six presets and the motion API shown here. Future work under consideration includes more surface combinations and additional motion studies.
+Add motion where you need it with `package:soft_ui_flutter/motion.dart`. The 16 interactions also cover press feedback, card expansion, paging, dragging and holds. They respect the system’s reduced-motion preference. [Interaction guide and code examples](doc/motion.md)
 
 ## Support
 
-[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=171717)](https://buymeacoffee.com/shafique.dev)
+[Run the Flutter example](example/README.md) · [Published API reference](https://pub.dev/documentation/soft_ui_flutter/latest/) · [Changelog](CHANGELOG.md) · [Report a widget issue](https://github.com/shafiquecbl/soft_ui_flutter/issues)
 
-If you shipped a screen with Soft UI, a [star on GitHub](https://github.com/shafiquecbl/soft_ui_flutter) or a [like on pub.dev](https://pub.dev/packages/soft_ui_flutter) helps other Flutter developers discover it. To report a widget that looks out of place, [open an issue](https://github.com/shafiquecbl/soft_ui_flutter/issues) with the widget name, theme mode and a small example.
+**On the roadmap** → Further surface combinations and reusable motion studies. Share a screen or a small reproduction in an issue if there is a widget or transition you would like covered.
 
-## License
+If Soft UI saved you a styling pass, a [GitHub star](https://github.com/shafiquecbl/soft_ui_flutter) or a [pub.dev like](https://pub.dev/packages/soft_ui_flutter) helps other Flutter developers find it.
 
-Package code is licensed under BSD-3-Clause. Bundled Poppins fonts are licensed under the SIL Open Font License 1.1. See the [package license](LICENSE) and [font license](assets/fonts/OFL.txt).
+[![Support the maintainer on Buy Me a Coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?logo=buymeacoffee&logoColor=171717)](https://buymeacoffee.com/shafique.dev)
+
+[BSD-3-Clause license](LICENSE) · [Poppins font license](assets/fonts/OFL.txt)
