@@ -14,6 +14,7 @@ DropdownMenuThemeData dropdownMenuTheme(
   textStyle: fieldText,
   menuStyle: MenuStyle(
     padding: const WidgetStatePropertyAll(menuContentInset),
+    minimumSize: const WidgetStatePropertyAll(Size(208, 0)),
     backgroundColor: WidgetStateProperty.all(colors.card),
     shape: WidgetStateProperty.all(AppRadius.r16Shape),
     surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),

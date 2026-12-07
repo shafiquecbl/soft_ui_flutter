@@ -1,5 +1,5 @@
 name: soft_ui_flutter
-description: Soft Surface light and dark Material themes for Flutter, with configurable corner radius, brand colors, typography and control density.
+description: Soft Surface light and dark Material themes for Flutter, with opt-in widget finishes, configurable colors and corners, and reusable motion.
 homepage: https://github.com/shafiquecbl/soft_ui_flutter
 repository: https://github.com/shafiquecbl/soft_ui_flutter
 issue_tracker: https://github.com/shafiquecbl/soft_ui_flutter/issues
@@ -14,11 +14,12 @@ screenshots:
     path: media/theme-preview.gif
   - description: Static view of the date-range dialog and a two-action confirmation in light and dark.
     path: media/soft-surface.png
-version: 1.0.1
+version: 1.1.0
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.1"
 dependencies:
+  cupertino_ui: ^1.1.7
   material_ui: ^1.12.0
   flutter:
     sdk: flutter

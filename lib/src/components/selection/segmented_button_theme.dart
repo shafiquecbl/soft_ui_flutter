@@ -10,6 +10,7 @@ SegmentedButtonThemeData segmentedButtonTheme(ColorScheme colors) =>
         padding: const WidgetStatePropertyAll(
           EdgeInsets.symmetric(horizontal: 8, vertical: 12),
         ),
+        minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
         visualDensity: VisualDensity.standard,
         alignment: Alignment.center,
         backgroundColor: selectionSurface(colors),

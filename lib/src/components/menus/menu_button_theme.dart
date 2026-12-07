@@ -6,6 +6,7 @@ MenuButtonThemeData menuButtonTheme(
 }) => MenuButtonThemeData(
   style: ButtonStyle(
     minimumSize: const WidgetStatePropertyAll(Size(64, 44)),
+    padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12)),
     shape: const WidgetStatePropertyAll(StadiumBorder()),
     backgroundColor: WidgetStateProperty.fromMap({
       WidgetState.selected: colors.secondaryContainer,

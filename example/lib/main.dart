@@ -1,5 +1,5 @@
 import 'package:soft_ui_flutter/soft_ui_flutter.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:soft_ui_flutter/material.dart';
 
 void main() => runApp(const ReadingListExample());
 

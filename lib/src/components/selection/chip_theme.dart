@@ -14,8 +14,7 @@ ChipThemeData chipTheme(AppColors palette, TextStyle label) {
   return ChipThemeData(
     shape: const StadiumBorder(),
     side: BorderSide.none,
-    elevation: 0,
-    pressElevation: 0,
+    selectedShadowColor: colors.shadow,
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
     labelStyle: label.copyWith(color: foreground),
     iconTheme: IconThemeData(color: colors.onSurface, size: 18),

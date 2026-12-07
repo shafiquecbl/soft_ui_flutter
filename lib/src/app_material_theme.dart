@@ -130,7 +130,7 @@ abstract final class SoftSurfaceTheme {
       toggleButtonsTheme: toggleButtonsTheme(colorScheme),
       menuButtonTheme: menuButtonTheme(colorScheme, usePairedInk: !palette.isPreset),
       // The painted trailing control sits inside its native touch box.
-      listTileTheme: listTileTheme,
+      listTileTheme: listTileTheme(card),
       badgeTheme: badgeTheme(colorScheme),
       expansionTileTheme: expansionTileTheme(palette, card),
       tooltipTheme: tooltipTheme(palette, typography),
@@ -142,7 +142,7 @@ abstract final class SoftSurfaceTheme {
       bottomNavigationBarTheme: bottomNavigationBarTheme(colorScheme, typography),
       bannerTheme: bannerTheme(colorScheme, typography),
       radioTheme: radioTheme(palette),
-      iconButtonTheme: iconButtonTheme(colorScheme),
+      iconButtonTheme: iconButtonTheme(),
       tabBarTheme: tabBarTheme(colorScheme, typography),
       searchBarTheme: searchBarTheme(colorScheme),
       searchViewTheme: searchViewTheme(colorScheme, typography),

@@ -9,20 +9,22 @@ ButtonStyle cardIconStyle(ColorScheme colors) => IconButton.styleFrom(
   disabledForegroundColor: colors.onSurface.withValues(alpha: .38),
 );
 
-IconButtonThemeData iconButtonTheme(ColorScheme colors) => IconButtonThemeData(
+IconButtonThemeData iconButtonTheme() => IconButtonThemeData(
   style: IconButton.styleFrom(
     minimumSize: const Size.square(48),
     iconSize: 21,
     shape: const CircleBorder(),
     elevation: 0,
-  ).merge(cardIconStyle(colors)).withoutPressedOverlay,
+    padding: EdgeInsets.zero,
+  ).withoutPressedOverlay,
 );
 
 /// Position the glyph independently of the shared 48 dp touch target.
-ButtonStyle plainIconStyle([AlignmentDirectional alignment = AlignmentDirectional.center]) =>
-    IconButton.styleFrom(
-      alignment: alignment,
-      padding: EdgeInsets.zero,
-      backgroundColor: Colors.transparent,
-      disabledBackgroundColor: Colors.transparent,
-    );
+ButtonStyle plainIconStyle([
+  AlignmentDirectional alignment = AlignmentDirectional.center,
+]) => IconButton.styleFrom(
+  alignment: alignment,
+  padding: EdgeInsets.zero,
+  backgroundColor: Colors.transparent,
+  disabledBackgroundColor: Colors.transparent,
+);
