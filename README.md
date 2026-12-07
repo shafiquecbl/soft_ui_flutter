@@ -4,9 +4,9 @@ Style the Material widgets you already use. Pick a preset for the whole app, the
 
 ![Scrolling gallery of real Flutter widgets in Soft Surface light and dark. The two columns cycle through controls, open menus, a calendar, a table and a confirmation dialog.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/theme-preview.gif)
 
-[![pub.dev release](https://img.shields.io/pub/v/soft_ui_flutter?label=pub.dev&color=426b27)](https://pub.dev/packages/soft_ui_flutter) [![GitHub preview 1.2.0](https://img.shields.io/badge/GitHub_preview-1.2.0-253d2d)](https://github.com/shafiquecbl/soft_ui_flutter/tree/v1.2.0) [![Flutter 3.50.1 or newer](https://img.shields.io/badge/Flutter-3.50.1%2B-176689?logo=flutter)](#quick-start)
+[![pub.dev release](https://img.shields.io/pub/v/soft_ui_flutter?label=pub.dev&color=426b27)](https://pub.dev/packages/soft_ui_flutter) [![Flutter 3.50.1 or newer](https://img.shields.io/badge/Flutter-3.50.1%2B-176689?logo=flutter)](#quick-start)
 
-**[Quick start](#quick-start) · [Compare presets](#six-presets-on-the-same-screen) · [Component styles](#component-styles) · [Explore motion](#motion) · [Run the example](example/README.md)**
+**[Quick start](#quick-start) · [Compare presets](#six-presets-on-the-same-screen) · [Component styles](#component-styles) · [Explore motion](#motion) · [Run the example](https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/README.md)**
 
 Soft Surface in light and dark · built with the Soft UI Material import. [View a still frame](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/soft-surface.png)
 
@@ -14,17 +14,17 @@ Soft Surface in light and dark · built with the Soft UI Material import. [View 
 
 Watch the **My team** chip, the checkbox and **Create**. Both forms run identical Flutter code. Changing the app theme carries the new finish through all three controls.
 
-![One collection form running side by side under the Flutter starter theme and Soft Surface. The same chip and checkbox are selected on both sides.](media/form-before-after.gif)
+![One collection form running side by side under the Flutter starter theme and Soft Surface. The same chip and checkbox are selected on both sides.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/form-before-after.gif)
 
-The form keeps its validators and callbacks. Its color, type and shapes come from the theme. The package’s Material import adds the widget-specific finishes shown in the banner. [Read the form](example/lib/collection_form.dart) · [Run the comparison](example/README.md#compare-the-same-form) · [Choose the right import](#which-import-should-i-use)
+The form keeps its validators and callbacks. Its color, type and shapes come from the theme. The package’s Material import adds the widget-specific finishes shown in the banner. [Read the form](https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/collection_form.dart) · [Run the comparison](https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/README.md#compare-the-same-form) · [Choose the right import](#which-import-should-i-use)
 
 ## Six presets on the same screen
 
 Follow the edge of the **Spring campaign handoff** card and the inactive **Review** filter. Folio keeps the task, progress and selection fixed as the preset changes. Each frame pairs the light and dark appearances.
 
-![The same Folio task and filters cycle through Soft Surface, Tonal, Studio, Outlined, Layered outline and Flat in light and dark.](media/folio-preset-tour.gif)
+![The same Folio task and filters cycle through Soft Surface, Tonal, Studio, Outlined, Layered outline and Flat in light and dark.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/folio-preset-tour.gif)
 
-**[All six full Work screens in light](media/presets-light.webp) · [All six in dark](media/presets-dark.webp)**
+**[All six full Work screens in light](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/presets-light.webp) · [All six in dark](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/presets-dark.webp)**
 
 <details>
 <summary>Compare the full screens and choose a preset</summary>
@@ -38,9 +38,9 @@ Follow the edge of the **Spring campaign handoff** card and the inactive **Revie
 | A card that stands apart through both surface color and a fine edge | **Layered outline** · `layered` |
 | A continuous page where alignment and spacing group the tasks | **Flat** · `flat` |
 
-![Full Folio Work screen under all six light presets](media/presets-light.webp)
+![Full Folio Work screen under all six light presets](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/presets-light.webp)
 
-![Full Folio Work screen under all six dark presets](media/presets-dark.webp)
+![Full Folio Work screen under all six dark presets](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/presets-dark.webp)
 
 </details>
 
@@ -48,14 +48,14 @@ Follow the edge of the **Spring campaign handoff** card and the inactive **Revie
 
 Press a button, change a target or retry a request. These six small Flutter examples use the public motion API. Open a preview to read the Dart that drives it.
 
-<a href="example/lib/motion/press.dart"><img src="media/motion/press.gif" width="330" alt="The Save button compresses under a press, releases and confirms that the record was saved."></a>
-<a href="example/lib/motion/progress.dart"><img src="media/motion/progress.gif" width="330" alt="Changing weeks moves one value from 32 to 84 percent. The number and progress ring follow it together."></a>
-<a href="example/lib/motion/expand.dart"><img src="media/motion/expand.gif" width="330" alt="An album sleeve opens into its detail route. On back, the cover and title return to the same card."></a>
-<a href="example/lib/motion/list.dart"><img src="media/motion/list.gif" width="330" alt="Encore is inserted between two tracks and removed again. The surrounding rows move into place."></a>
-<a href="example/lib/motion/reveal.dart"><img src="media/motion/reveal.gif" width="330" alt="Session credits open in reading order, then collapse back into the same row."></a>
-<a href="example/lib/motion/recovery.dart"><img src="media/motion/recovery.gif" width="330" alt="Twelve saved tracks stay visible during sync and connection loss. Retry runs again and returns fourteen tracks."></a>
+<a href="https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/motion/press.dart"><img src="https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/motion/press.gif" width="330" alt="The Save button compresses under a press, releases and confirms that the record was saved."></a>
+<a href="https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/motion/progress.dart"><img src="https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/motion/progress.gif" width="330" alt="Changing weeks moves one value from 32 to 84 percent. The number and progress ring follow it together."></a>
+<a href="https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/motion/expand.dart"><img src="https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/motion/expand.gif" width="330" alt="An album sleeve opens into its detail route. On back, the cover and title return to the same card."></a>
+<a href="https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/motion/list.dart"><img src="https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/motion/list.gif" width="330" alt="Encore is inserted between two tracks and removed again. The surrounding rows move into place."></a>
+<a href="https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/motion/reveal.dart"><img src="https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/motion/reveal.gif" width="330" alt="Session credits open in reading order, then collapse back into the same row."></a>
+<a href="https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/motion/recovery.dart"><img src="https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/motion/recovery.gif" width="330" alt="Twelve saved tracks stay visible during sync and connection loss. Retry runs again and returns fourteen tracks."></a>
 
-**[Try the six interactions locally](example/README.md#try-the-motion-studies) · [Browse all 16 APIs](doc/motion.md)**
+**[Try the six interactions locally](https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/README.md#try-the-motion-studies) · [Browse all 16 APIs](doc/motion.md)**
 
 Import `package:soft_ui_flutter/motion.dart` on the screen that needs the interaction. Your button owns its callback, your list owns its items and your request owns retry. The motion widgets respect the system’s reduced-motion setting.
 
@@ -64,7 +64,7 @@ Import `package:soft_ui_flutter/motion.dart` on the screen that needs the intera
 
 | Filter the task queue | Change the activity period |
 |---|---|
-| ![Task rows reposition as the filter changes](media/task-filter.gif) | ![The weekly arc and number move to the new period](media/activity-period.gif) |
+| ![Task rows reposition as the filter changes](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/task-filter.gif) | ![The weekly arc and number move to the new period](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/activity-period.gif) |
 | `SoftAnimatedList` tracks rows by ID. | `SoftAnimatedValue` drives both the label and the arc. |
 
 </details>
@@ -73,9 +73,9 @@ Import `package:soft_ui_flutter/motion.dart` on the screen that needs the intera
 
 Suppose Studio is nearly right, but you want an outlined **This week** field that opens a softly filled menu. Change **Fields** and **Menus** independently. The primary action keeps its filled treatment. The tour walks through cards, controls, fields, tabs and open menus. Each group stays in place as its finish changes. Tabs also demonstrate an underline.
 
-![Folio widgets moving through preset, tonal and outlined finishes, plus an underline for tabs.](media/component-styles.gif)
+![Folio widgets moving through preset, tonal and outlined finishes, plus an underline for tabs.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/component-styles.gif)
 
-[Compare all component styles in a still image](media/component-styles.webp)
+[Compare all component styles in a still image](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/component-styles.webp)
 
 <details>
 <summary>Which widgets follow each style?</summary>
@@ -90,13 +90,13 @@ Suppose Studio is nearly right, but you want an outlined **This week** field tha
 
 </details>
 
-Folio implements the five selectors in an **example recipe**. Use it as a starting point for your own viewer, or apply just the subtheme you need. [Folio style recipe](example/lib/folio_styles.dart) · [Package theme settings and overrides](doc/theme.md)
+Folio implements the five selectors in an **example recipe**. Use it as a starting point for your own viewer, or apply just the subtheme you need. [Folio style recipe](https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/folio_styles.dart) · [Package theme settings and overrides](doc/theme.md)
 
 ### Set the corners once
 
 A design review asks for tighter corners. Pass `ThemeSettings(radius: 8)` to both theme factories. Watch the card, field, checkbox and button change together. Radio dots and slider thumbs keep their circular geometry.
 
-![The same form cycling through the original corner shapes, 8 dp, 4 dp and square](media/form-radius.gif)
+![The same form cycling through the original corner shapes, 8 dp, 4 dp and square](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/form-radius.gif)
 
 ### Building screens with an AI assistant
 
@@ -106,17 +106,11 @@ Give the assistant the interaction and the widget roles. The installed theme car
 
 ## Quick start
 
-**For the six presets shown here**, use the GitHub 1.2.0 tag with Flutter 3.50.1+ and Dart 3.14+ in the 3.x series. Add this to your pubspec and run `flutter pub get`.
+With Flutter 3.50.1 or later and Dart 3.14 or later in the 3.x series, add the package from pub.dev.
 
-```yaml
-dependencies:
-  soft_ui_flutter:
-    git:
-      url: https://github.com/shafiquecbl/soft_ui_flutter.git
-      ref: v1.2.0
+```sh
+flutter pub add soft_ui_flutter
 ```
-
-For the published release, use `flutter pub add soft_ui_flutter`. [See the current pub.dev version](https://pub.dev/packages/soft_ui_flutter)
 
 ```dart
 import 'package:soft_ui_flutter/material.dart';
@@ -161,7 +155,7 @@ Start with the Material ancestors, including `MaterialApp` and `Scaffold`, when 
 
 ## Support
 
-[Run the Flutter example](example/README.md) · [Published API reference](https://pub.dev/documentation/soft_ui_flutter/latest/) · [Changelog](CHANGELOG.md) · [Report a widget issue](https://github.com/shafiquecbl/soft_ui_flutter/issues)
+[Run the Flutter example](https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/README.md) · [Published API reference](https://pub.dev/documentation/soft_ui_flutter/latest/) · [Changelog](CHANGELOG.md) · [Report a widget issue](https://github.com/shafiquecbl/soft_ui_flutter/issues)
 
 **On the roadmap** → Further surface combinations and reusable motion studies. Share a screen or a small reproduction in an issue if there is a widget or transition you would like covered.
 
