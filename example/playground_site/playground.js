@@ -11,6 +11,7 @@ const options = {
   },
   mode: { light: "Light", dark: "Dark" },
   radius: { original: "Original", 8: "8 dp", 4: "4 dp", 0: "Square" },
+  group: { Buttons: "Buttons" },
   scene: {
     press: "Press feedback",
     progress: "Animated value",
@@ -49,6 +50,7 @@ byId("desktop-settings").append(
 const selectors = new Map();
 const toggles = new Map();
 let send;
+let catalogReady = false;
 function setOption(key, value) {
   if (!Object.hasOwn(options[key], value)) return;
   settings[key] = value;
@@ -68,17 +70,27 @@ function addSelect(key, select) {
   selectors.set(key, select);
 }
 addSelect("preset", byId("quick-preset"));
-for (const key of ["radius", "scene"]) addSelect(key, byId(key));
+addSelect("radius", byId("radius"));
 for (const [key, label] of Object.entries(groups)) {
-  const row = document.createElement("div");
-  const name = document.createElement("label");
-  const select = document.createElement("select");
-  select.id = key;
-  name.htmlFor = key;
+  const row = document.createElement("fieldset");
+  const name = document.createElement("legend");
   name.textContent = label;
-  row.append(name, select);
+  row.append(name);
+  const choices = document.createElement("div");
+  choices.className = "finish-choices";
+  const buttons = [];
+  for (const [value, text] of Object.entries(options[key])) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.value = value;
+    button.textContent = value === "preset" ? "Preset" : text;
+    button.onclick = () => setOption(key, value);
+    choices.append(button);
+    buttons.push(button);
+  }
+  row.append(choices);
   byId("groups").append(row);
-  addSelect(key, select);
+  toggles.set(key, buttons);
 }
 for (const [key, container] of [
   ["view", "views"],
@@ -117,6 +129,12 @@ function positionControls() {
   if (!mobile.matches && drawer.open) drawer.close();
   byId(mobile.matches ? "mobile-settings" : "desktop-settings").append(
     byId("controls"),
+  );
+  byId(mobile.matches ? "mobile-settings" : "desktop-styles").append(
+    byId("style-settings"),
+  );
+  byId(mobile.matches ? "mobile-browser" : "desktop-browser").append(
+    byId("browser-controls"),
   );
 }
 positionControls();
@@ -174,6 +192,7 @@ function render() {
         String(button.value === settings[key]),
       );
   }
+  byId("component-settings").hidden = settings.view !== "components";
   byId("motion-settings").hidden = settings.view !== "motion";
   byId("caption-view").textContent =
     settings.view === "motion"
@@ -183,6 +202,7 @@ function render() {
     options.preset[settings.preset] + " · " + options.mode[settings.mode];
   const url = new URL(location.href);
   for (const key of Object.keys(defaults)) {
+    if (!catalogReady && (key === "scene" || key === "group")) continue;
     if (defaults[key] === settings[key]) url.searchParams.delete(key);
     else url.searchParams.set(key, settings[key]);
   }
@@ -192,6 +212,40 @@ function render() {
 // The frame is our same-origin Flutter build. Send validated settings without
 // navigating the frame, so open menus, edits and scroll position survive.
 window.softUiPlayground = {
+  catalog(json) {
+    const catalog = JSON.parse(json);
+    const friendly = options.scene;
+    options.scene = {};
+    const scene = byId("scene");
+    scene.replaceChildren();
+    const families = new Map();
+    for (const [id, [family, title]] of Object.entries(catalog.scenes)) {
+      const label = friendly[id] ? friendly[id] + " · " + title : title;
+      options.scene[id] = label;
+      if (!families.has(family)) {
+        const group = document.createElement("optgroup");
+        group.label = family;
+        families.set(family, group);
+        scene.append(group);
+      }
+      families.get(family).append(new Option(label, id));
+    }
+    selectors.set("scene", scene);
+    scene.onchange = () => setOption("scene", scene.value);
+    options.group = Object.fromEntries(
+      catalog.groups.map((name) => [name, name]),
+    );
+    addSelect("group", byId("group"));
+    for (const key of ["group", "scene"]) {
+      if (Object.hasOwn(options[key], query.get(key)))
+        settings[key] = query.get(key);
+    }
+    catalogReady = true;
+    render();
+  },
+  setGroup(name) {
+    setOption("group", name);
+  },
   connect(callback) {
     send = callback;
     send(JSON.stringify(settings));

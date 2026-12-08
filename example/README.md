@@ -31,6 +31,8 @@ Pick a study to interact with it. Hold and release **Save to library**, change w
 
 ## Build the web playground
 
+Use **Workspace** to try presets on a working mobile screen. **Components** groups the Material specimens by task, with everyday controls first and legacy buttons last. **Motion** includes individual interactions, the original motion studies and combined flows. The URL keeps the selected group or motion along with the appearance settings.
+
 From the repository root, build and serve the site locally:
 
 ```sh

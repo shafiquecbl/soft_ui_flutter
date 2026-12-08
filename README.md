@@ -91,7 +91,7 @@ final settings = ThemeSettings(radius: 8);
 
 ## Motion
 
-[Try the six motion demos](https://shafiquecbl.github.io/soft_ui_flutter/?view=motion)
+[Explore the motion library](https://shafiquecbl.github.io/soft_ui_flutter/?view=motion)
 
 Add `package:soft_ui_flutter/motion.dart` on screens that use motion. These widgets respect the system’s reduced-motion setting.
 

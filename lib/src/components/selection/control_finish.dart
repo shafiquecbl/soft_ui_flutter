@@ -44,9 +44,23 @@ enum ControlFinish {
           : colors.onSurface,
     );
     final chips = base.chipTheme;
+    // Material lays the chip border inside its padding. Preserve the total
+    // inset when switching finishes, including when an override is reapplied.
+    final oldEdge = WidgetStateProperty.resolveAs<BorderSide?>(chips.side, {});
+    final insetChange =
+        (oldEdge?.strokeInset ?? 0) - stateSide.resolve({}).strokeInset;
+    final padding = chips.padding;
     final chipInk = WidgetStateColor.resolveWith(ink.resolve);
     return base.copyWith(
       chipTheme: chips.copyWith(
+        padding: padding == null
+            ? null
+            : padding
+                  .add(EdgeInsets.all(insetChange))
+                  .clamp(
+                    EdgeInsets.zero,
+                    const EdgeInsets.all(double.infinity),
+                  ),
         side: WidgetStateBorderSide.resolveWith(stateSide.resolve),
         color: face,
         labelStyle: chips.labelStyle?.copyWith(color: chipInk),
