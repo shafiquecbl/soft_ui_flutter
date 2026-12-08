@@ -13,3 +13,5 @@ dependencies:
     path: ../
 flutter:
   uses-material-design: true
+  assets:
+    - assets/folio/

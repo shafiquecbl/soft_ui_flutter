@@ -2,6 +2,8 @@
 
 Give standard Flutter fields, buttons, menus and dialogs a consistent style across screens. Choose from six light and dark presets, set a shared corner radius, and add motion to individual widgets.
 
+**[Open the live playground →](https://shafiquecbl.github.io/soft_ui_flutter/)** · Switch themes, combine component styles and try animations in your browser.
+
 ![Light and dark Material widgets, including open menus, a calendar and dialogs.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/f58faf8e334d8dacb4acd2a545ad3182c239e499/media/theme-preview.gif)
 
 [![pub.dev release](https://img.shields.io/pub/v/soft_ui_flutter?label=pub.dev&color=426b27)](https://pub.dev/packages/soft_ui_flutter) [![Flutter 3.50.1 or newer](https://img.shields.io/badge/Flutter-3.50.1%2B-176689?logo=flutter)](#quick-start)
@@ -71,7 +73,7 @@ final theme = ControlFinish.outlined.applyTo(SoftSurfaceTheme.light());
 
 ![Card, control, field, tab and menu finishes. Each group changes independently.](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/component-styles.gif)
 
-[Compare finishes side by side](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/component-styles.webp) · [Field, tab and menu override examples](https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/folio_styles.dart)
+[Try component styles live](https://shafiquecbl.github.io/soft_ui_flutter/?view=components) · [Compare finishes side by side](https://raw.githubusercontent.com/shafiquecbl/soft_ui_flutter/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/media/component-styles.webp) · [Field, tab and menu override examples](https://github.com/shafiquecbl/soft_ui_flutter/blob/6a4d84f5ddc97509a2a1f9c3534aacd0f676d7ad/example/lib/folio_styles.dart)
 
 ### Corner radius
 
@@ -88,6 +90,8 @@ final settings = ThemeSettings(radius: 8);
 **Using an AI coding assistant?** Ask it to use standard Material widgets and inherit colors, text styles and shapes from the app theme.
 
 ## Motion
+
+[Try the six motion demos](https://shafiquecbl.github.io/soft_ui_flutter/?view=motion)
 
 Add `package:soft_ui_flutter/motion.dart` on screens that use motion. These widgets respect the system’s reduced-motion setting.
 

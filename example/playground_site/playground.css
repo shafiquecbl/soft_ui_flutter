@@ -1,0 +1,261 @@
+@font-face {
+  font-family: Poppins;
+  src: url("preview/assets/packages/soft_ui_flutter/assets/fonts/500.ttf")
+    format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --ink: #20291f;
+  --muted: #546150;
+  --line: #cbd2c4;
+  --paper: #f8f9f6;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+main {
+  max-width: 1180px;
+  margin: auto;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    500 22px Poppins,
+    system-ui;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  background: #c5f581;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #223c19;
+  font: 26px/1 system-ui;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+}
+a:hover {
+  text-decoration: underline;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(275px, 345px) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  padding: 32px;
+}
+aside {
+  padding: 10px 0;
+}
+h1 {
+  font:
+    500 clamp(28px, 3vw, 43px)/1.1 Poppins,
+    system-ui;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+p {
+  color: var(--muted);
+  max-width: 33ch;
+  margin: 12px 0 24px;
+}
+label,
+summary {
+  font-weight: 600;
+  font-size: 14px;
+}
+label {
+  display: block;
+  margin: 15px 0 6px;
+}
+select,
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+select {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  min-height: 40px;
+}
+.switcher {
+  display: flex;
+  gap: 3px;
+  background: #e9ede5;
+  padding: 4px;
+  border-radius: 12px;
+}
+.switcher button {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  padding: 8px 3px;
+  border-radius: 9px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.switcher button[aria-pressed="true"] {
+  background: #263921;
+  color: white;
+}
+#views {
+  margin-bottom: 16px;
+}
+summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+#settings {
+  border-top: 1px solid var(--line);
+}
+#style-settings {
+  margin: 16px 0 0;
+  border-block: 1px solid var(--line);
+}
+#groups {
+  padding-bottom: 8px;
+}
+#groups label {
+  margin: 0;
+}
+#groups > div {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: center;
+  margin: 6px 0;
+}
+#reset {
+  background: transparent;
+  border: 0;
+  color: #38552f;
+  text-decoration: underline;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.stage {
+  border-radius: 24px;
+  border: 1px solid #d2d8cb;
+  background-color: #e9ede4;
+  background-image: radial-gradient(#bdc7b8 0.8px, transparent 0.8px);
+  background-size: 14px 14px;
+  padding: 16px clamp(12px, 3vw, 32px) 24px;
+  align-self: start;
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: #45533f;
+  margin-bottom: 12px;
+}
+.caption span:first-child {
+  font-weight: 650;
+}
+.frame {
+  position: relative;
+  margin: auto;
+  width: min(100%, 414px);
+  height: clamp(535px, 76dvh, 800px);
+  border: 1px solid #bcc6b5;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 24px #27392212;
+}
+iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: white;
+  color: var(--muted);
+  font-size: 14px;
+}
+#loading[hidden] {
+  display: none;
+}
+:focus-visible {
+  outline: 3px solid #487632;
+  outline-offset: 2px;
+}
+@media (max-width: 710px) {
+  .bar {
+    padding: 10px 16px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  main {
+    display: block;
+    padding: 15px 12px;
+  }
+  .stage {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+  .caption {
+    margin: 0 4px 6px;
+  }
+  .frame {
+    border-radius: 12px;
+    height: 72dvh;
+    min-height: 390px;
+  }
+  aside {
+    padding: 0 4px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  p {
+    margin: 5px 0 10px;
+    max-width: 100%;
+    font-size: 14px;
+  }
+  #views {
+    margin-bottom: 4px;
+  }
+  #settings > summary {
+    padding: 8px 0;
+  }
+}

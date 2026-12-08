@@ -28,3 +28,14 @@ flutter run -d chrome -t lib/motion_gallery.dart
 ```
 
 Pick a study to interact with it. Hold and release **Save to library**, change weeks, open an album and go back, add an encore, or tap **Session credits**. **Sync library** simulates a failed refresh while keeping the saved tracks on screen. Tap **Retry** to complete the sync. Each study has its own [Dart source](lib/motion).
+
+## Build the web playground
+
+From the repository root, build and serve the site locally:
+
+```sh
+./tool/build_playground.sh /
+python3 -m http.server 8080 --directory example/build/playground
+```
+
+Open `http://localhost:8080`. Use `./tool/build_playground.sh` without an argument to build for GitHub Pages at `/soft_ui_flutter/`. The `gh-pages` branch serves the contents of `example/build/playground/`, including the embedded Flutter preview.
