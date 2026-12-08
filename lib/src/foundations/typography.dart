@@ -7,11 +7,23 @@ const themeFontFamily = 'packages/soft_ui_flutter/Poppins';
 TextStyle compactControlLabel(TextTheme text) =>
     text.labelLarge!.copyWith(fontSize: text.titleSmall!.fontSize);
 
-TextTheme textTheme(ColorScheme colors, String fontFamily, TextTheme? overrides) {
-  final Typography typography = Typography.material2021(platform: defaultTargetPlatform);
-  TextTheme base = colors.brightness == Brightness.dark ? typography.white : typography.black;
+TextTheme textTheme(
+  ColorScheme colors,
+  String fontFamily,
+  TextTheme? overrides,
+) {
+  final Typography typography = Typography.material2021(
+    platform: defaultTargetPlatform,
+  );
+  TextTheme base = colors.brightness == Brightness.dark
+      ? typography.white
+      : typography.black;
 
-  base = base.apply(displayColor: colors.onSurface, bodyColor: colors.onSurface, fontFamily: fontFamily);
+  base = base.apply(
+    displayColor: colors.onSurface,
+    bodyColor: colors.onSurface,
+    fontFamily: fontFamily,
+  );
   return base
       .copyWith(
         displayLarge: base.displayLarge?.copyWith(fontSize: 57),

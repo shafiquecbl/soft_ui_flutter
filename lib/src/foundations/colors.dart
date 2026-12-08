@@ -4,7 +4,12 @@ import 'theme_settings.dart';
 
 /// Component roles that have a distinct treatment in the original preset.
 final class AppColors {
-  const AppColors(this.scheme, {required this.isPreset, required this.style, this.preset});
+  const AppColors(
+    this.scheme, {
+    required this.isPreset,
+    required this.style,
+    this.preset,
+  });
 
   final ColorScheme scheme;
   final bool isPreset;
@@ -15,16 +20,23 @@ final class AppColors {
 
   Color get background => scheme.surface;
   bool get cardEdge => outlined || preset == ThemePreset.layered;
-  Color get card => outlined || preset == ThemePreset.flat ? scheme.surface : scheme.surfaceContainerLow;
-  Color get fieldSurface => preset == ThemePreset.flat ? scheme.surfaceContainerLow : card;
+  Color get card => outlined || preset == ThemePreset.flat
+      ? scheme.surface
+      : scheme.surfaceContainerLow;
+  Color get fieldSurface =>
+      preset == ThemePreset.flat ? scheme.surfaceContainerLow : card;
 
   Color get overlaySurface {
-    if (preset == ThemePreset.layered) return _dark ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest;
+    if (preset == ThemePreset.layered)
+      return _dark
+          ? scheme.surfaceContainerHigh
+          : scheme.surfaceContainerLowest;
     if (style == SurfaceStyle.soft) return card;
     return _dark ? scheme.surfaceContainerHigh : scheme.surface;
   }
 
-  BorderSide get menuEdge => style == SurfaceStyle.soft && preset != ThemePreset.layered
+  BorderSide get menuEdge =>
+      style == SurfaceStyle.soft && preset != ThemePreset.layered
       ? BorderSide.none
       : BorderSide(color: scheme.outlineVariant);
   Color get divider => scheme.outline;

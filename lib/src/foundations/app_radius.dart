@@ -42,9 +42,12 @@ class AppRadius {
   static BorderRadius get r100 => BorderRadius.circular(100);
 
   // Superellipse shapes (for ThemeData, ButtonStyle, ShapeDecoration, etc.)
-  static RoundedSuperellipseBorder get r8Shape => RoundedSuperellipseBorder(borderRadius: r8);
-  static RoundedSuperellipseBorder get r16Shape => RoundedSuperellipseBorder(borderRadius: r16);
-  static RoundedSuperellipseBorder get r24Shape => RoundedSuperellipseBorder(borderRadius: r24);
+  static RoundedSuperellipseBorder get r8Shape =>
+      RoundedSuperellipseBorder(borderRadius: r8);
+  static RoundedSuperellipseBorder get r16Shape =>
+      RoundedSuperellipseBorder(borderRadius: r16);
+  static RoundedSuperellipseBorder get r24Shape =>
+      RoundedSuperellipseBorder(borderRadius: r24);
 
   // Partial-corner shapes (superellipse)
   static RoundedSuperellipseBorder topShape(double radius) =>
@@ -54,9 +57,13 @@ class AppRadius {
       RoundedSuperellipseBorder(borderRadius: bottom(radius));
 
   // Partial corners (raw BorderRadius — for APIs that require it)
-  static BorderRadius top(double radius) =>
-      BorderRadius.only(topLeft: Radius.circular(radius), topRight: Radius.circular(radius));
+  static BorderRadius top(double radius) => BorderRadius.only(
+    topLeft: Radius.circular(radius),
+    topRight: Radius.circular(radius),
+  );
 
-  static BorderRadius bottom(double radius) =>
-      BorderRadius.only(bottomLeft: Radius.circular(radius), bottomRight: Radius.circular(radius));
+  static BorderRadius bottom(double radius) => BorderRadius.only(
+    bottomLeft: Radius.circular(radius),
+    bottomRight: Radius.circular(radius),
+  );
 }

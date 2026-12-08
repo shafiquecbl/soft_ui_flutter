@@ -101,7 +101,8 @@ class _SoftCarouselState extends State<SoftCarousel> {
       final position = _thumbnails.position;
       final start = _index.value * _thumbExtent;
       if (start >= position.pixels &&
-          start + _thumbExtent <= position.pixels + position.viewportDimension) {
+          start + _thumbExtent <=
+              position.pixels + position.viewportDimension) {
         return;
       }
       final target = (start - (position.viewportDimension - _thumbExtent) / 2)

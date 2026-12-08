@@ -23,7 +23,11 @@ class SoftFavouriteTransfer extends StatefulWidget {
 
   /// Optional decoration for imagery or other backgrounds that need a custom contrast.
   final Widget? flightIcon;
-  final Widget Function(BuildContext context, void Function([Offset? globalPosition]) flyFrom) builder;
+  final Widget Function(
+    BuildContext context,
+    void Function([Offset? globalPosition]) flyFrom,
+  )
+  builder;
 
   @override
   State<SoftFavouriteTransfer> createState() => _SoftFavouriteTransferState();
@@ -33,10 +37,13 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   final _portal = OverlayPortalController();
   final _area = GlobalKey();
-  late final _flight = AnimationController(vsync: this, duration: const Duration(milliseconds: 540))
-    ..addStatusListener((status) {
-      if (status == AnimationStatus.completed) _clear();
-    });
+  late final _flight =
+      AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 540),
+      )..addStatusListener((status) {
+        if (status == AnimationStatus.completed) _clear();
+      });
   Offset? _localOrigin;
   bool _motionAllowed = true;
 
@@ -49,7 +56,9 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _motionAllowed = !MediaQuery.disableAnimationsOf(context) && TickerMode.valuesOf(context).enabled;
+    _motionAllowed =
+        !MediaQuery.disableAnimationsOf(context) &&
+        TickerMode.valuesOf(context).enabled;
     if (!_motionAllowed) _clear();
   }
 
@@ -68,17 +77,29 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
     // A GlobalKey may still point to a deactivated element during paint.
     // Its detached render object has already lost its screen position.
     final object = context is Element ? context.renderObject : null;
-    return object is RenderBox && object.attached && object.hasSize && !object.size.isEmpty ? object : null;
+    return object is RenderBox &&
+            object.attached &&
+            object.hasSize &&
+            !object.size.isEmpty
+        ? object
+        : null;
   }
 
   void _flyFrom([Offset? globalPosition]) {
     final lifecycle = WidgetsBinding.instance.lifecycleState;
-    if (!mounted || !_motionAllowed || (lifecycle != null && lifecycle != AppLifecycleState.resumed)) return;
+    if (!mounted ||
+        !_motionAllowed ||
+        (lifecycle != null && lifecycle != AppLifecycleState.resumed))
+      return;
     final source = _box(context);
-    if (source == null || _box(widget.destinationKey.currentContext) == null || Overlay.maybeOf(context) == null) {
+    if (source == null ||
+        _box(widget.destinationKey.currentContext) == null ||
+        Overlay.maybeOf(context) == null) {
       return;
     }
-    _localOrigin = globalPosition == null ? null : source.globalToLocal(globalPosition);
+    _localOrigin = globalPosition == null
+        ? null
+        : source.globalToLocal(globalPosition);
     _portal.show();
     _flight.forward(from: 0);
   }
@@ -90,7 +111,8 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
     if (binding.schedulerPhase == SchedulerPhase.persistentCallbacks) {
       // Removing a target during layout or paint defers portal cleanup.
       binding.addPostFrameCallback((_) {
-        if (mounted && !_flight.isAnimating && _portal.isShowing) _portal.hide();
+        if (mounted && !_flight.isAnimating && _portal.isShowing)
+          _portal.hide();
       });
     } else {
       _portal.hide();
@@ -105,13 +127,18 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
       _clear();
       return null;
     }
-    final start = area.globalToLocal(source.localToGlobal(_localOrigin ?? source.size.center(Offset.zero)));
-    final end = area.globalToLocal(target.localToGlobal(target.size.center(Offset.zero)));
+    final start = area.globalToLocal(
+      source.localToGlobal(_localOrigin ?? source.size.center(Offset.zero)),
+    );
+    final end = area.globalToLocal(
+      target.localToGlobal(target.size.center(Offset.zero)),
+    );
     if (!start.isFinite || !end.isFinite) {
       _clear();
       return null;
     }
-    return Offset.lerp(start, end, travel)! - Offset(0, math.sin(math.pi * travel) * 12);
+    return Offset.lerp(start, end, travel)! -
+        Offset(0, math.sin(math.pi * travel) * 12);
   }
 
   @override
@@ -127,7 +154,9 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
       controller: _portal,
       overlayLocation: OverlayChildLocation.rootOverlay,
       overlayChildBuilder: (_) {
-        if (!widget.saved || !_flight.isAnimating || widget.destinationKey.currentContext == null) {
+        if (!widget.saved ||
+            !_flight.isAnimating ||
+            widget.destinationKey.currentContext == null) {
           _clear();
           return const SizedBox.shrink();
         }
@@ -139,7 +168,10 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
                 delegate: _HeartFlight(_flight, _centre),
                 children: [
                   IconTheme(
-                    data: IconThemeData(size: 44, color: Theme.of(context).colorScheme.primary),
+                    data: IconThemeData(
+                      size: 44,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
                     child: widget.flightIcon ?? const Icon(Icons.favorite),
                   ),
                 ],
@@ -161,15 +193,24 @@ class _HeartFlight extends FlowDelegate {
   final Offset? Function(double travel) centre;
 
   @override
-  BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) => constraints.loosen();
+  BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) =>
+      constraints.loosen();
 
   @override
   void paintChildren(FlowPaintingContext context) {
     final t = animation.value;
-    final travel = const Interval(.2, 1, curve: Curves.easeInOutCubic).transform(t);
+    final travel = const Interval(
+      .2,
+      1,
+      curve: Curves.easeInOutCubic,
+    ).transform(t);
     final position = centre(travel);
     if (position == null) return;
-    final appear = const Interval(0, .23, curve: Curves.easeOutBack).transform(t);
+    final appear = const Interval(
+      0,
+      .23,
+      curve: Curves.easeOutBack,
+    ).transform(t);
     final scale = .72 + appear * .42 - travel * .60;
     final half = context.getChildSize(0)!.center(Offset.zero) * scale;
     context.paintChild(

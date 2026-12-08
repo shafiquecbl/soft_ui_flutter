@@ -11,14 +11,20 @@ class SoftReveal extends StatefulWidget {
   State<SoftReveal> createState() => _SoftRevealState();
 }
 
-class _SoftRevealState extends State<SoftReveal> with SingleTickerProviderStateMixin {
-  late final _reveal = AnimationController(vsync: this, value: widget.expanded ? 1 : 0);
+class _SoftRevealState extends State<SoftReveal>
+    with SingleTickerProviderStateMixin {
+  late final _reveal = AnimationController(
+    vsync: this,
+    value: widget.expanded ? 1 : 0,
+  );
 
   void _sync() {
     if (MediaQuery.disableAnimationsOf(context)) {
       _reveal.value = widget.expanded ? 1 : 0;
     } else {
-      _reveal.duration = Duration(milliseconds: widget.children.length <= 1 ? 200 : 540);
+      _reveal.duration = Duration(
+        milliseconds: widget.children.length <= 1 ? 200 : 540,
+      );
       widget.expanded ? _reveal.forward() : _reveal.reverse();
     }
   }
@@ -32,7 +38,9 @@ class _SoftRevealState extends State<SoftReveal> with SingleTickerProviderStateM
   @override
   void didUpdateWidget(SoftReveal oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.expanded != widget.expanded || oldWidget.children.length != widget.children.length) _sync();
+    if (oldWidget.expanded != widget.expanded ||
+        oldWidget.children.length != widget.children.length)
+      _sync();
   }
 
   @override
@@ -55,7 +63,11 @@ class _SoftRevealState extends State<SoftReveal> with SingleTickerProviderStateM
             final start = count <= 1 ? 0.0 : .38 * index / (count - 1);
             final amount = count <= 1
                 ? Curves.easeInOut.transform(_reveal.value)
-                : Interval(start, start + .6, curve: Curves.easeOutCubic).transform(_reveal.value);
+                : Interval(
+                    start,
+                    start + .6,
+                    curve: Curves.easeOutCubic,
+                  ).transform(_reveal.value);
             if (amount == 0) return const SizedBox.shrink();
             final blocked = !widget.expanded || amount < .8;
             return ClipRect(

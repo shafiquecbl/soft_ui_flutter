@@ -17,8 +17,12 @@ class SoftSwipePanels extends StatefulWidget {
   State<SoftSwipePanels> createState() => _SoftSwipePanelsState();
 }
 
-class _SoftSwipePanelsState extends State<SoftSwipePanels> with SingleTickerProviderStateMixin {
-  late final _page = AnimationController.unbounded(vsync: this, value: widget.index.toDouble());
+class _SoftSwipePanelsState extends State<SoftSwipePanels>
+    with SingleTickerProviderStateMixin {
+  late final _page = AnimationController.unbounded(
+    vsync: this,
+    value: widget.index.toDouble(),
+  );
   double? _drag;
 
   void _settle() {
@@ -27,14 +31,20 @@ class _SoftSwipePanelsState extends State<SoftSwipePanels> with SingleTickerProv
     if (MediaQuery.disableAnimationsOf(context)) {
       _page.value = target;
     } else {
-      _page.animateTo(target, duration: const Duration(milliseconds: 310), curve: Curves.easeOutCubic);
+      _page.animateTo(
+        target,
+        duration: const Duration(milliseconds: 310),
+        curve: Curves.easeOutCubic,
+      );
     }
   }
 
   @override
   void didUpdateWidget(SoftSwipePanels oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.index != widget.index || oldWidget.children.length != widget.children.length) _settle();
+    if (oldWidget.index != widget.index ||
+        oldWidget.children.length != widget.children.length)
+      _settle();
   }
 
   @override
@@ -51,12 +61,19 @@ class _SoftSwipePanelsState extends State<SoftSwipePanels> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
-    assert(widget.children.isNotEmpty && widget.index >= 0 && widget.index < widget.children.length);
+    assert(
+      widget.children.isNotEmpty &&
+          widget.index >= 0 &&
+          widget.index < widget.children.length,
+    );
     final direction = Directionality.of(context) == TextDirection.ltr ? 1 : -1;
     final reduced = MediaQuery.disableAnimationsOf(context);
     return LayoutBuilder(
       builder: (context, constraints) {
-        assert(constraints.hasBoundedWidth, 'SoftSwipePanels needs a bounded width.');
+        assert(
+          constraints.hasBoundedWidth,
+          'SoftSwipePanels needs a bounded width.',
+        );
         return GestureDetector(
           excludeFromSemantics: true,
           behavior: HitTestBehavior.opaque,
@@ -66,10 +83,8 @@ class _SoftSwipePanelsState extends State<SoftSwipePanels> with SingleTickerProv
           },
           onHorizontalDragUpdate: (event) {
             if (_drag == null || constraints.maxWidth <= 0) return;
-            _drag = (_drag! - direction * event.delta.dx / constraints.maxWidth).clamp(
-              0.0,
-              (widget.children.length - 1).toDouble(),
-            );
+            _drag = (_drag! - direction * event.delta.dx / constraints.maxWidth)
+                .clamp(0.0, (widget.children.length - 1).toDouble());
             if (!reduced) _page.value = _drag!;
           },
           onHorizontalDragCancel: _settle,
@@ -77,7 +92,9 @@ class _SoftSwipePanelsState extends State<SoftSwipePanels> with SingleTickerProv
             final drag = _drag;
             if (drag == null) return;
             final speed = -direction * (event.primaryVelocity ?? 0);
-            final next = speed.abs() < 420 ? drag.round() : (speed > 0 ? drag.ceil() : drag.floor());
+            final next = speed.abs() < 420
+                ? drag.round()
+                : (speed > 0 ? drag.ceil() : drag.floor());
             _settle();
             if (next != widget.index) widget.onIndexChanged(next);
           },
@@ -94,7 +111,10 @@ class _SoftSwipePanelsState extends State<SoftSwipePanels> with SingleTickerProv
                         excluding: index != widget.index,
                         child: IgnorePointer(
                           ignoring: index != widget.index,
-                          child: SizedBox(width: constraints.maxWidth, child: panel),
+                          child: SizedBox(
+                            width: constraints.maxWidth,
+                            child: panel,
+                          ),
                         ),
                       ),
                     ),

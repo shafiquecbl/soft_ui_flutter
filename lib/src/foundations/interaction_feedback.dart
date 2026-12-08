@@ -18,15 +18,29 @@ ThemeData withInteractionFeedback(ThemeData theme) {
     highlightColor: ink.withValues(alpha: .08),
     focusColor: ink.withValues(alpha: .12),
     hoverColor: ink.withValues(alpha: .08),
-    menuButtonTheme: MenuButtonThemeData(style: withOverlay(theme.menuButtonTheme.style)),
-    segmentedButtonTheme: theme.segmentedButtonTheme.copyWith(style: withOverlay(theme.segmentedButtonTheme.style)),
+    menuButtonTheme: MenuButtonThemeData(
+      style: withOverlay(theme.menuButtonTheme.style),
+    ),
+    segmentedButtonTheme: theme.segmentedButtonTheme.copyWith(
+      style: withOverlay(theme.segmentedButtonTheme.style),
+    ),
     checkboxTheme: theme.checkboxTheme.copyWith(overlayColor: overlay),
     switchTheme: theme.switchTheme.copyWith(overlayColor: overlay),
     searchBarTheme: theme.searchBarTheme.copyWith(overlayColor: overlay),
-    filledButtonTheme: FilledButtonThemeData(style: withOverlay(theme.filledButtonTheme.style)),
-    elevatedButtonTheme: ElevatedButtonThemeData(style: withOverlay(theme.elevatedButtonTheme.style)),
-    outlinedButtonTheme: OutlinedButtonThemeData(style: withOverlay(theme.outlinedButtonTheme.style)),
-    textButtonTheme: TextButtonThemeData(style: withOverlay(theme.textButtonTheme.style)),
-    iconButtonTheme: IconButtonThemeData(style: withOverlay(theme.iconButtonTheme.style)),
+    filledButtonTheme: FilledButtonThemeData(
+      style: withOverlay(theme.filledButtonTheme.style),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: withOverlay(theme.elevatedButtonTheme.style),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: withOverlay(theme.outlinedButtonTheme.style),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: withOverlay(theme.textButtonTheme.style),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: withOverlay(theme.iconButtonTheme.style),
+    ),
   );
 }
