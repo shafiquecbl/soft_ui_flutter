@@ -77,7 +77,7 @@ class _DropdownButtonState<T> extends m.State<DropdownButton<T>> {
       onChanged: widget.onChanged,
       onTap: widget.onTap,
       elevation: widget._elevation ?? popup.elevation?.round() ?? 0,
-      style: widget.style,
+      style: widget.style ?? m.DropdownMenuTheme.of(context).textStyle,
       underline: widget.underline ?? const m.SizedBox.shrink(),
       icon: widget.icon ?? const m.Icon(m.Icons.expand_more_rounded),
       iconEnabledColor:

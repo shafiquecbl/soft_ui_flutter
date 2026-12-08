@@ -122,6 +122,58 @@ void main() {
     },
   );
 
+  testWidgets(
+    'Dropdown faces share the control label and respect explicit styles',
+    (tester) async {
+      for (final style in [null, const sdk.TextStyle(fontSize: 18)]) {
+        final fields = [
+          soft.DropdownButton<String>(
+            style: style,
+            value: 'Name',
+            items: options,
+            onChanged: (_) {},
+          ),
+          soft.DropdownButtonFormField<String>(
+            style: style,
+            initialValue: 'Name',
+            items: options,
+            decoration: const sdk.InputDecoration(labelText: 'Sort by'),
+            onChanged: (_) {},
+          ),
+          soft.DropdownMenu<String>(
+            textStyle: style,
+            initialSelection: 'Name',
+            label: const sdk.Text('Sort by'),
+            dropdownMenuEntries: entries,
+          ),
+          soft.DropdownMenuFormField<String>(
+            textStyle: style,
+            initialSelection: 'Name',
+            label: const sdk.Text('Sort by'),
+            dropdownMenuEntries: entries,
+          ),
+        ];
+        for (final field in fields) {
+          await mount(tester, field);
+          final editable = find.byType(sdk.EditableText);
+          final legacy = editable.evaluate().isEmpty;
+          final value = legacy ? find.text('Name') : editable;
+          final actual = legacy
+              ? sdk.DefaultTextStyle.of(tester.element(value)).style
+              : tester.widget<sdk.EditableText>(editable).style;
+          expect(actual.fontSize, style?.fontSize ?? 14);
+          final arrow = tester.getCenter(
+            find.byIcon(sdk.Icons.expand_more_rounded).first,
+          );
+          final offset = tester.getCenter(value).dy - arrow.dy;
+          expect(offset, closeTo(0, 1));
+          final face = tester.getCenter(find.byType(sdk.InputDecorator));
+          expect(tester.getCenter(value).dy, closeTo(face.dy, 1));
+        }
+      }
+    },
+  );
+
   for (final modern in [false, true]) {
     testWidgets(
       'Dropdown form selection, validation, reset and save (modern = $modern)',

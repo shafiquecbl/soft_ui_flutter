@@ -148,7 +148,7 @@ abstract final class SoftSurfaceTheme {
       settings.textTheme,
       settings.fontFamily,
     );
-    final dropdown = dropdownMenuTheme(palette, typography.titleMedium, field);
+    final dropdown = dropdownMenuTheme(palette, controlLabel, field);
     final countdown = dark ? darkCountdownColors : lightCountdownColors;
     final badges = dark ? darkBadgePalette : lightBadgePalette;
     final base = ThemeData(

@@ -25,6 +25,7 @@ void main() {
         ));
         final labels = [
           theme.chipTheme.labelStyle!,
+          theme.dropdownMenuTheme.textStyle!,
           theme.popupMenuTheme.labelTextStyle!.resolve({})!,
           theme.segmentedButtonTheme.style!.textStyle!.resolve({})!,
           theme.menuButtonTheme.style!.textStyle!.resolve({WidgetState.selected})!,
@@ -34,7 +35,6 @@ void main() {
           expect(label.fontWeight, theme.textTheme.labelLarge!.fontWeight);
         }
         expect(theme.textTheme.labelLarge!.fontSize, 16);
-        expect(theme.dropdownMenuTheme.textStyle!.fontSize, 16);
       }
     });
     for (final seed in [const Color(0xFF843ECF), const Color(0xFF005952)]) {

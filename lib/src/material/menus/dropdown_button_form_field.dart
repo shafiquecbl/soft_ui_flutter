@@ -55,7 +55,7 @@ class DropdownButtonFormField<T> extends m.DropdownButtonFormField<T> {
            onChanged: onChanged,
            onTap: onTap,
            elevation: elevation ?? menu.elevation?.round() ?? 0,
-           style: style,
+           style: style ?? m.DropdownMenuTheme.of(context).textStyle,
            icon: icon ?? const m.Icon(m.Icons.expand_more_rounded),
            iconEnabledColor:
                iconEnabledColor ??
