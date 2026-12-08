@@ -43,6 +43,9 @@ for (const [key, value] of query) {
     settings[key] = value;
 }
 const byId = (id) => document.getElementById(id);
+byId("desktop-settings").append(
+  byId("controls-template").content.cloneNode(true),
+);
 const selectors = new Map();
 const toggles = new Map();
 let send;
@@ -64,7 +67,8 @@ function addSelect(key, select) {
   select.addEventListener("change", () => setOption(key, select.value));
   selectors.set(key, select);
 }
-for (const key of ["preset", "radius", "scene"]) addSelect(key, byId(key));
+addSelect("preset", byId("quick-preset"));
+for (const key of ["radius", "scene"]) addSelect(key, byId(key));
 for (const [key, label] of Object.entries(groups)) {
   const row = document.createElement("div");
   const name = document.createElement("label");
@@ -92,19 +96,76 @@ for (const [key, container] of [
   }
   toggles.set(key, buttons);
 }
-const mobile = matchMedia("(max-width:710px)");
-byId("settings").open = !mobile.matches;
-mobile.addEventListener("change", (event) => {
-  byId("settings").open = !event.matches;
+const presets = [];
+for (const [value, label] of Object.entries(options.preset)) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "preset";
+  button.value = button.dataset.preset = value;
+  button.setAttribute("aria-label", label);
+  button.innerHTML =
+    '<span class="sample" aria-hidden="true"><i class="mini"></i></span><span class="preset-name"></span>';
+  button.lastElementChild.textContent = label;
+  button.addEventListener("click", () => setOption("preset", value));
+  byId("presets").append(button);
+  presets.push(button);
+}
+toggles.set("preset", presets);
+const drawer = byId("drawer");
+const mobile = matchMedia("(max-width:760px)");
+function positionControls() {
+  if (!mobile.matches && drawer.open) drawer.close();
+  byId(mobile.matches ? "mobile-settings" : "desktop-settings").append(
+    byId("controls"),
+  );
+}
+positionControls();
+mobile.addEventListener("change", positionControls);
+byId("customize").onclick = () => drawer.showModal();
+byId("done").onclick = () => drawer.close();
+drawer.addEventListener("click", (event) => {
+  if (
+    event.target === drawer &&
+    event.clientY < drawer.getBoundingClientRect().top
+  )
+    drawer.close();
 });
-// Keep the scene picker visible on mobile even with appearance settings collapsed.
-byId("views").after(byId("motion-settings"));
+const stage = document.querySelector(".stage");
+const phone = document.querySelector(".handset");
+const zoom = byId("actual-size");
+function showActualSize(enabled) {
+  stage.classList.toggle("actual", enabled);
+  zoom.setAttribute("aria-pressed", String(enabled));
+}
+zoom.addEventListener("click", () =>
+  showActualSize(!stage.classList.contains("actual")),
+);
+new ResizeObserver(([entry]) => {
+  const size = entry.contentRect;
+  zoom.hidden = size.width < phone.offsetWidth + 16 || mobile.matches;
+  if (zoom.hidden && stage.classList.contains("actual")) showActualSize(false);
+  const scale = Math.min(
+    size.width / phone.offsetWidth,
+    size.height / phone.offsetHeight,
+    1,
+  );
+  phone.style.setProperty("--device-scale", String(scale));
+}).observe(document.querySelector(".device-space"));
 byId("reset").addEventListener("click", () => {
   const { view } = settings;
   Object.assign(settings, defaults, { view });
   render();
 });
 function render() {
+  const neutralPage = ["softSurface", "layered"].includes(settings.preset);
+  stage.style.setProperty(
+    "--system-bg",
+    settings.mode === "dark" ? "#151917" : neutralPage ? "#f6f6f7" : "#ffffff",
+  );
+  stage.style.setProperty(
+    "--system-ink",
+    settings.mode === "dark" ? "#f6f6f7" : "#171a17",
+  );
   for (const [key, select] of selectors) select.value = settings[key];
   for (const [key, buttons] of toggles) {
     for (const button of buttons)

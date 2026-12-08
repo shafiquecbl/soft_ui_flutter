@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f7f8f4" />
+    <meta name="theme-color" content="#ffffff" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c5f581'/%3E%3Cpath d='M5 16h22a11 11 0 0 1-22 0' fill='%23263c20'/%3E%3C/svg%3E"
@@ -13,71 +13,112 @@
       name="description"
       content="Try six Flutter themes, combine component styles and play with motion in a working app."
     />
-    <link rel="stylesheet" href="playground.css" />
-    <script defer src="playground.js"></script>
+    <link rel="stylesheet" href="playground.css?v=device-1" />
+    <script defer src="playground.js?v=device-1"></script>
   </head>
   <body>
     <noscript>Enable JavaScript to use the Flutter playground.</noscript>
-    <header>
-      <div class="bar">
-        <a class="brand" href="./" aria-label="Soft UI playground home"
-          ><span class="mark" aria-hidden="true">◒</span> Soft UI</a
-        >
-        <nav>
-          <a href="https://pub.dev/packages/soft_ui_flutter">pub.dev ↗</a
-          ><a href="https://github.com/shafiquecbl/soft_ui_flutter">GitHub ↗</a>
-        </nav>
-      </div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Soft UI playground home"
+        ><span class="mark" aria-hidden="true"></span>Soft UI</a
+      >
+      <div id="views" class="views" role="group" aria-label="Preview"></div>
+      <nav class="links" aria-label="Package resources">
+        <a href="https://pub.dev/packages/soft_ui_flutter">pub.dev ↗</a
+        ><a href="https://github.com/shafiquecbl/soft_ui_flutter">GitHub ↗</a>
+      </nav>
     </header>
     <main>
-      <aside>
+      <aside class="inspector">
         <h1>Theme playground</h1>
-        <p>
-          Try a preset on a working Flutter app, then tune individual
-          components.
-        </p>
-        <div
-          id="views"
-          class="switcher"
-          role="group"
-          aria-label="Preview"
-        ></div>
-        <details id="settings" open>
-          <summary>Preview settings</summary>
-          <div class="settings-body">
-            <label for="preset">Theme preset</label
-            ><select id="preset"></select>
-            <label>Appearance</label>
-            <div
-              class="switcher"
-              id="mode"
-              role="group"
-              aria-label="Appearance"
-            ></div>
-            <label for="radius">Corner radius</label
-            ><select id="radius"></select>
-            <details id="style-settings">
-              <summary>Component styles</summary>
-              <div id="groups"></div>
-            </details>
-            <div id="motion-settings" hidden>
-              <label for="scene">Motion example</label
-              ><select id="scene"></select>
-            </div>
-            <button id="reset" type="button">Reset settings</button>
-          </div>
-        </details>
+        <p class="intro">Choose a look. Try it on the phone.</p>
+        <div id="desktop-settings"></div>
       </aside>
-      <section class="stage" aria-label="Interactive Flutter preview">
-        <div class="caption">
-          <span id="caption-view">Workspace</span
-          ><span id="caption-theme"></span>
+      <section class="preview-pane" aria-label="Interactive Flutter preview">
+        <div class="mobile-tools">
+          <label for="quick-preset" class="sr-only">Theme preset</label
+          ><select id="quick-preset"></select>
+          <button type="button" id="customize">Customize</button>
         </div>
-        <div class="frame">
-          <div id="loading" role="status">Loading Flutter preview…</div>
-          <iframe title="Interactive app preview" id="preview"></iframe>
+        <div class="stage">
+          <div class="caption">
+            <strong id="caption-view">Workspace</strong>
+            <div class="preview-size">
+              <span>390 × 844</span
+              ><button
+                type="button"
+                id="actual-size"
+                aria-pressed="false"
+                aria-label="Actual size preview"
+              >
+                100%
+              </button>
+            </div>
+          </div>
+          <div class="device-space">
+            <div class="handset">
+              <span class="volume" aria-hidden="true"></span
+              ><span class="power" aria-hidden="true"></span>
+              <div class="glass">
+                <div class="system-bar" aria-hidden="true">
+                  <span>9:41</span><i class="camera"></i>
+                  <span class="signals"
+                    ><b class="reception"></b><b class="wifi"></b
+                    ><b class="battery"></b
+                  ></span>
+                </div>
+                <div class="app-window">
+                  <div id="loading" role="status">Loading Flutter preview…</div>
+                  <iframe title="Interactive app preview" id="preview"></iframe>
+                </div>
+                <div class="safe-bottom" aria-hidden="true"><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div id="caption-theme" class="device-caption"></div>
+        </div>
+        <div id="motion-settings" hidden>
+          <label for="scene">Motion example</label
+          ><select id="scene"></select>
         </div>
       </section>
     </main>
+    <dialog id="drawer" aria-labelledby="drawer-title">
+      <div class="drawer-heading">
+        <h2 id="drawer-title">Customize preview</h2>
+        <button id="done" type="button">Done</button>
+      </div>
+      <div id="mobile-settings"></div>
+    </dialog>
+    <template id="controls-template">
+      <section id="controls">
+        <h2 id="preset-label">Theme preset</h2>
+        <div
+          class="presets"
+          id="presets"
+          role="group"
+          aria-labelledby="preset-label"
+        ></div>
+        <div class="control-row">
+          <h2 id="appearance-label">Appearance</h2>
+          <div
+            class="switcher"
+            id="mode"
+            role="group"
+            aria-labelledby="appearance-label"
+          ></div>
+        </div>
+        <div class="control-row">
+          <label for="radius">Corner radius</label
+          ><select id="radius"></select>
+        </div>
+        <details id="style-settings">
+          <summary>Component styles</summary>
+          <div id="groups"></div>
+        </details>
+        <button id="reset" class="reset" type="button">Reset settings</button>
+      </section>
+    </template>
   </body>
 </html>
