@@ -27,10 +27,11 @@ final class AppColors {
       preset == ThemePreset.flat ? scheme.surfaceContainerLow : card;
 
   Color get overlaySurface {
-    if (preset == ThemePreset.layered)
+    if (preset == ThemePreset.layered) {
       return _dark
           ? scheme.surfaceContainerHigh
           : scheme.surfaceContainerLowest;
+    }
     if (style == SurfaceStyle.soft) return card;
     return _dark ? scheme.surfaceContainerHigh : scheme.surface;
   }

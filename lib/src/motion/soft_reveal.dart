@@ -39,8 +39,9 @@ class _SoftRevealState extends State<SoftReveal>
   void didUpdateWidget(SoftReveal oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.expanded != widget.expanded ||
-        oldWidget.children.length != widget.children.length)
+        oldWidget.children.length != widget.children.length) {
       _sync();
+    }
   }
 
   @override

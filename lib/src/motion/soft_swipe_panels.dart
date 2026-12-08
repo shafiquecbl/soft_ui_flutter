@@ -43,8 +43,9 @@ class _SoftSwipePanelsState extends State<SoftSwipePanels>
   void didUpdateWidget(SoftSwipePanels oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.index != widget.index ||
-        oldWidget.children.length != widget.children.length)
+        oldWidget.children.length != widget.children.length) {
       _settle();
+    }
   }
 
   @override

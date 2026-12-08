@@ -89,8 +89,9 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
     final lifecycle = WidgetsBinding.instance.lifecycleState;
     if (!mounted ||
         !_motionAllowed ||
-        (lifecycle != null && lifecycle != AppLifecycleState.resumed))
+        (lifecycle != null && lifecycle != AppLifecycleState.resumed)) {
       return;
+    }
     final source = _box(context);
     if (source == null ||
         _box(widget.destinationKey.currentContext) == null ||
@@ -111,8 +112,9 @@ class _SoftFavouriteTransferState extends State<SoftFavouriteTransfer>
     if (binding.schedulerPhase == SchedulerPhase.persistentCallbacks) {
       // Removing a target during layout or paint defers portal cleanup.
       binding.addPostFrameCallback((_) {
-        if (mounted && !_flight.isAnimating && _portal.isShowing)
+        if (mounted && !_flight.isAnimating && _portal.isShowing) {
           _portal.hide();
+        }
       });
     } else {
       _portal.hide();
