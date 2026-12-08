@@ -40,4 +40,4 @@ From the repository root, build and serve the site locally:
 python3 -m http.server 8080 --directory example/build/playground
 ```
 
-Open `http://localhost:8080`. Use `./tool/build_playground.sh` without an argument to build for GitHub Pages at `/soft_ui_flutter/`. The `gh-pages` branch serves the contents of `example/build/playground/`, including the embedded Flutter preview.
+Open `http://localhost:8080`. Use `./tool/build_playground.sh` without an argument to build for GitHub Pages at `/soft_ui_flutter/`. The `gh-pages` branch serves the contents of `example/build/playground/`, including the embedded Flutter preview. Each build stores the controls and preview together under a content-versioned directory. When deploying, copy the new release before replacing the root index and retain earlier releases so cached pages can still load their matching assets.

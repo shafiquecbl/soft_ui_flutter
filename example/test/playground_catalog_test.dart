@@ -19,6 +19,35 @@ void main() {
       unorderedEquals(source),
     );
   });
+  testWidgets('Button pairs stack when the user increases text size', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 776);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final scale in [1.0, 2.0]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: SoftSurfaceTheme.light(),
+          home: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: ComponentPreview(group: 'Buttons', onGroupChanged: (_) {}),
+          ),
+        ),
+      );
+      final filled = tester.getTopLeft(find.text('FilledButton'));
+      final outlined = tester.getTopLeft(find.text('OutlinedButton'));
+      if (scale == 1) {
+        expect(outlined.dy, filled.dy);
+        expect(outlined.dx, greaterThan(filled.dx));
+      } else {
+        expect(outlined.dx, filled.dx);
+        expect(outlined.dy, greaterThan(filled.dy));
+      }
+      expect(tester.takeException(), isNull);
+    }
+  });
   for (final preset in ThemePreset.values) {
     for (final dark in [false, true]) {
       testWidgets(

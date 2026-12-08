@@ -1,4 +1,5 @@
 "use strict";
+const previewUrl = new URL("preview/", document.currentScript.src);
 const options = {
   view: { workspace: "Workspace", components: "Components", motion: "Motion" },
   preset: {
@@ -65,8 +66,9 @@ function addSelect(key, select) {
           options.radius[value],
         ])
       : Object.entries(options[key]);
+  select.replaceChildren();
   for (const [value, label] of entries) select.add(new Option(label, value));
-  select.addEventListener("change", () => setOption(key, select.value));
+  select.onchange = () => setOption(key, select.value);
   selectors.set(key, select);
 }
 addSelect("preset", byId("quick-preset"));
@@ -214,6 +216,7 @@ function render() {
 window.softUiPlayground = {
   catalog(json) {
     const catalog = JSON.parse(json);
+    if (catalogReady) return;
     const friendly = options.scene;
     options.scene = {};
     const scene = byId("scene");
@@ -237,6 +240,9 @@ window.softUiPlayground = {
     );
     addSelect("group", byId("group"));
     for (const key of ["group", "scene"]) {
+      const select = selectors.get(key);
+      select.disabled = false;
+      select.removeAttribute("aria-busy");
       if (Object.hasOwn(options[key], query.get(key)))
         settings[key] = query.get(key);
     }
@@ -251,14 +257,14 @@ window.softUiPlayground = {
     send(JSON.stringify(settings));
   },
   ready() {
-    byId("loading").hidden = true;
+    byId("loading").hidden = catalogReady;
   },
   setAppearance(mode) {
     setOption("mode", mode);
   },
 };
 render();
-byId("preview").src = "preview/";
+byId("preview").src = previewUrl.href;
 setTimeout(() => {
   if (byId("loading").hidden) return;
   const retry = document.createElement("button");

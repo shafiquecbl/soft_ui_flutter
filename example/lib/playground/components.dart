@@ -21,11 +21,10 @@ final componentGroups = <String, List<WidgetSample>>{
   'Buttons': _commonFirst(controlGroups['Buttons']!.where((s) => !_legacy(s)), [
     'FilledButton',
     'OutlinedButton',
-    'TextButton',
-    'IconButton',
-    'IconButton.filled',
-    'ElevatedButton',
     'FilledButton.tonal',
+    'ElevatedButton',
+    'TextButton',
+    'TextButton.icon',
   ]),
   'Fields & search': controlGroups['Inputs']!,
   'Selection': controlGroups['Selection']!,
@@ -94,19 +93,54 @@ class ComponentPreview extends StatelessWidget {
           const SizedBox(width: 12),
         ],
       ),
-      body: ListView.separated(
-        key: ValueKey(group),
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-        itemCount: samples.length + 1,
-        separatorBuilder: (_, index) => index == 0
-            ? const SizedBox(height: 16)
-            : const Padding(
-                padding: EdgeInsets.only(bottom: 14),
-                child: Divider(height: 1),
-              ),
-        itemBuilder: (context, index) => index == 0
-            ? Text(group, style: Theme.of(context).textTheme.headlineSmall)
-            : samples[index - 1],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final type = Theme.of(context).textTheme;
+          // Pair comparable buttons only when their labels have room to wrap.
+          final pairButtons =
+              group == 'Buttons' &&
+              constraints.maxWidth >= 360 &&
+              MediaQuery.textScalerOf(context).scale(14) <= 17;
+          final columns = pairButtons ? 2 : 1;
+          return ListView.separated(
+            key: ValueKey(group),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+            itemCount: (samples.length / columns).ceil() + 1,
+            separatorBuilder: (_, index) => index == 0
+                ? const SizedBox(height: 24)
+                : const Padding(
+                    padding: EdgeInsets.only(bottom: 16, top: 4),
+                    child: Divider(height: 1),
+                  ),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  children: [
+                    Text(group, style: type.headlineSmall),
+                    Text('${samples.length} examples', style: type.labelMedium),
+                  ],
+                );
+              }
+              final first = (index - 1) * columns;
+              if (!pairButtons) return samples[first];
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: samples[first]),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: first + 1 < samples.length
+                        ? samples[first + 1]
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              );
+            },
+          );
+        },
       ),
     );
   }
