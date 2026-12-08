@@ -266,8 +266,9 @@ class AdaptiveTextSelectionToolbar
   @override
   Widget build(BuildContext context) {
     final platform = Theme.of(context).platform;
-    if (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS)
+    if (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS) {
       return super.build(context);
+    }
     final buttons =
         children ?? getAdaptiveButtons(context, buttonItems!).toList();
     if (buttons.isEmpty) return const SizedBox.shrink();

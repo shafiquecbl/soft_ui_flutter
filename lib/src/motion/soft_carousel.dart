@@ -65,8 +65,9 @@ class _SoftCarouselState extends State<SoftCarousel> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.itemCount == widget.itemCount &&
         oldWidget.loop == widget.loop &&
-        oldWidget.layout == widget.layout)
+        oldWidget.layout == widget.layout) {
       return;
+    }
     final previous = _index.value;
     _index.value = widget.itemCount == 0
         ? 0
@@ -77,8 +78,9 @@ class _SoftCarouselState extends State<SoftCarousel> {
     if (widget.itemCount > 0 && previous != _index.value) {
       final expected = _pages;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _pages == expected)
+        if (mounted && _pages == expected) {
           widget.onIndexChanged?.call(_index.value);
+        }
       });
     }
     _showThumbnail();
@@ -99,8 +101,9 @@ class _SoftCarouselState extends State<SoftCarousel> {
       final position = _thumbnails.position;
       final start = _index.value * _thumbExtent;
       if (start >= position.pixels &&
-          start + _thumbExtent <= position.pixels + position.viewportDimension)
+          start + _thumbExtent <= position.pixels + position.viewportDimension) {
         return;
+      }
       final target = (start - (position.viewportDimension - _thumbExtent) / 2)
           .clamp(0.0, position.maxScrollExtent);
       if (MediaQuery.disableAnimationsOf(context)) {
@@ -119,8 +122,9 @@ class _SoftCarouselState extends State<SoftCarousel> {
     if (notice.depth != 0 ||
         notice.metrics.axis != Axis.horizontal ||
         !_pages.hasClients ||
-        widget.itemCount == 0)
+        widget.itemCount == 0) {
       return false;
+    }
     final page = carouselPage(_pages);
     final physical = page.round().clamp(0, _pageCount - 1);
     final next = _logical(physical);
@@ -173,12 +177,14 @@ class _SoftCarouselState extends State<SoftCarousel> {
     final current = carouselPage(_pages);
     if (_loop &&
         index == 0 &&
-        (_pageCount - 1 - current).abs() < (target - current).abs())
+        (_pageCount - 1 - current).abs() < (target - current).abs()) {
       target = _pageCount - 1;
+    }
     if (_loop &&
         index == widget.itemCount - 1 &&
-        current.abs() < (target - current).abs())
+        current.abs() < (target - current).abs()) {
       target = 0;
+    }
     _go(target);
   }
 

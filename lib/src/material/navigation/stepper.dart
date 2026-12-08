@@ -118,8 +118,9 @@ class _SoftStepperState extends m.State<Stepper> {
             );
           },
     );
-    if (!vertical || widget.headerPadding != null || widget.margin != null)
+    if (!vertical || widget.headerPadding != null || widget.margin != null) {
       return stepper;
+    }
     return m.LayoutBuilder(
       builder: (_, constraints) {
         if (!constraints.hasBoundedWidth) return stepper;

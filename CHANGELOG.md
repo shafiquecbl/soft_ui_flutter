@@ -1,3 +1,9 @@
+## 1.2.1
+
+- Dropdown values now use the same compact type as menu commands. All four dropdown constructors respect explicit text styles.
+- Switching between filled and outlined filter chips preserves chip dimensions.
+- Explore the presets, grouped components and motion examples in the [live playground](https://shafiquecbl.github.io/soft_ui_flutter/). Preset names stay on one line on desktop and mobile.
+
 ## 1.2.0
 
 - Choose a complete light/dark preset with `ThemeSettings(preset: …)`. Soft Surface remains the default. Studio, Outlined, Tonal, Flat and Layered outline offer different combinations of surfaces and control finishes.

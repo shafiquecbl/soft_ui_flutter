@@ -96,8 +96,9 @@ class _SoftAnimatedListState<T> extends State<SoftAnimatedList<T>>
         if (!mounted ||
             _dragList != null ||
             !row.exiting ||
-            !_rows.value.contains(row))
+            !_rows.value.contains(row)) {
           return;
+        }
         _rows.value = [..._rows.value]..remove(row);
         size.dispose();
       });
@@ -213,8 +214,9 @@ class _SoftAnimatedListState<T> extends State<SoftAnimatedList<T>>
         oldIndex < 0 ||
         newIndex < 0 ||
         oldIndex >= _rows.value.length ||
-        newIndex >= _rows.value.length)
+        newIndex >= _rows.value.length) {
       return;
+    }
     final row = _rows.value[oldIndex];
     if (row.exiting) return;
     final live = _rows.value.where((row) => !row.exiting).toList();

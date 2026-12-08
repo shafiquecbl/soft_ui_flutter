@@ -168,7 +168,8 @@ h2 {
 .presets {
   display: grid;
   grid-auto-rows: 1fr;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(110px, 7.5rem), 1fr));
+  max-width: 420px;
   gap: 8px;
   margin-bottom: 22px;
 }
@@ -204,6 +205,7 @@ h2 {
   font: bold 11px system-ui;
 }
 .preset-name {
+  white-space: nowrap;
   display: block;
   font-size: 12px;
   font-weight: 600;
@@ -699,7 +701,7 @@ dialog::backdrop {
   margin-bottom: 6px;
 }
 main {
-  grid-template-columns: minmax(230px, 310px) minmax(330px, 1fr) minmax(
+  grid-template-columns: minmax(230px, 345px) minmax(330px, 1fr) minmax(
       205px,
       270px
     );

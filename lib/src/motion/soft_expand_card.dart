@@ -245,8 +245,9 @@ class _ExpansionSystemBack with WidgetsBindingObserver {
         route.reduced ||
         !route.isCurrent ||
         route.popGestureInProgress ||
-        !route.popGestureEnabled)
+        !route.popGestureEnabled) {
       return false;
+    }
     _trackingNavigator = route.navigator;
     route.handleStartBackGesture(progress: 1 - event.progress);
     return true;

@@ -73,8 +73,9 @@ class CarouselDeck extends StatelessWidget {
                     final previous = nearest[id];
                     if (distance < 1.5 &&
                         (previous == null ||
-                            distance < (previous - position).abs()))
+                            distance < (previous - position).abs())) {
                       nearest[id] = p;
+                    }
                   }
                   final layers = nearest.values.toList()
                     ..sort(

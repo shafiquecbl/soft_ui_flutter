@@ -16,7 +16,7 @@ screenshots:
     path: media/presets-dark.webp
   - description: Cards, controls, fields, tabs and open menus compared across component finishes on the same base theme.
     path: media/component-styles.webp
-version: 1.2.0
+version: 1.2.1
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.1"

@@ -98,7 +98,7 @@ class _LicensePageState extends State<LicensePage> {
               itemCount: names.length + 1,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (_, index) {
-                if (index == 0)
+                if (index == 0) {
                   return Column(
                     mainAxisSize: MainAxisSize.min,
                     spacing: 6,
@@ -118,6 +118,7 @@ class _LicensePageState extends State<LicensePage> {
                         ),
                     ],
                   );
+                }
                 final i = index - 1;
                 return Card(
                   margin: EdgeInsets.zero,

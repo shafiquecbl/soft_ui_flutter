@@ -21,8 +21,9 @@ Widget _areaMenu(BuildContext context, SelectableRegionState state) =>
 SpellCheckConfiguration? _spellConfig(SpellCheckConfiguration? config) {
   if (config == null ||
       !config.spellCheckEnabled ||
-      config.spellCheckSuggestionsToolbarBuilder != null)
+      config.spellCheckSuggestionsToolbarBuilder != null) {
     return config;
+  }
   return config.copyWith(
     spellCheckSuggestionsToolbarBuilder:
         TextField.defaultSpellCheckSuggestionsToolbarBuilder,
