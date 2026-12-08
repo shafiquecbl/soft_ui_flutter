@@ -1,5 +1,7 @@
 import 'package:soft_ui_flutter/material.dart';
 import 'package:soft_ui_flutter/motion.dart';
+import 'package:soft_ui_flutter/soft_ui_flutter.dart'
+    show AppRadius, ThemeGeometry;
 
 import 'record_layout.dart';
 import 'studio.dart';
@@ -23,33 +25,30 @@ class PersonCard extends StatelessWidget {
             ? InkWell(
                 statesController: states,
                 onTap: open,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AspectRatio(
-                      aspectRatio: 1.12,
-                      child: Image.asset(
-                        person.photo,
-                        fit: BoxFit.cover,
-                        alignment: const Alignment(0, -.42),
+                child: Padding(
+                  padding: flush
+                      ? const EdgeInsets.only(bottom: 8)
+                      : EdgeInsets.all(ThemeGeometry.of(context).contentGap),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ClipRSuperellipse(
+                        borderRadius: ThemeGeometry.of(context)
+                            .borderRadiusOr(AppRadius.r8),
+                        child: AspectRatio(
+                          aspectRatio: 1.12,
+                          child: Image.asset(
+                            person.photo,
+                            fit: BoxFit.cover,
+                            alignment: const Alignment(0, -.42),
+                          ),
+                        ),
                       ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        flush ? 0 : 12,
-                        10,
-                        flush ? 0 : 12,
-                        flush ? 8 : 12,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(person.fullName, style: t.textTheme.titleMedium),
-                          Text(person.role, style: t.textTheme.bodySmall),
-                        ],
-                      ),
-                    ),
-                  ],
+                      const SizedBox(height: 10),
+                      Text(person.fullName, style: t.textTheme.titleMedium),
+                      Text(person.role, style: t.textTheme.bodySmall),
+                    ],
+                  ),
                 ),
               )
             : PersonRow(person: person, states: states, flush: flush),
