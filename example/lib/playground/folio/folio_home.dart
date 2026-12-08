@@ -108,8 +108,8 @@ class _FolioHomeState extends State<FolioHome> {
         child: DropdownMenu<bool>(
           width: periodWidth,
           decorationBuilder: (_, controller) => InputDecoration(
-            isDense: true,
-            constraints: const BoxConstraints(minHeight: 48),
+            // Center the value within the painted 48 dp toolbar action.
+            isDense: false,
             contentPadding: const EdgeInsetsDirectional.only(
               start: 12,
               top: 14,
