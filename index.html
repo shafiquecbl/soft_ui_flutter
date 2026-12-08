@@ -13,8 +13,8 @@
       name="description"
       content="Try six Flutter themes, combine component styles and play with motion in a working app."
     />
-    <link rel="stylesheet" href="playground.css?v=device-1" />
-    <script defer src="playground.js?v=device-1"></script>
+    <link rel="stylesheet" href="playground.css?v=catalog-2" />
+    <script defer src="playground.js?v=catalog-2"></script>
   </head>
   <body>
     <noscript>Enable JavaScript to use the Flutter playground.</noscript>
@@ -78,11 +78,12 @@
           </div>
           <div id="caption-theme" class="device-caption"></div>
         </div>
-        <div id="motion-settings" hidden>
-          <label for="scene">Motion example</label
-          ><select id="scene"></select>
-        </div>
+        <div id="mobile-browser"></div>
       </section>
+      <aside class="style-panel">
+        <div id="desktop-browser"></div>
+        <div id="desktop-styles"></div>
+      </aside>
     </main>
     <dialog id="drawer" aria-labelledby="drawer-title">
       <div class="drawer-heading">
@@ -113,12 +114,24 @@
           <label for="radius">Corner radius</label
           ><select id="radius"></select>
         </div>
-        <details id="style-settings">
-          <summary>Component styles</summary>
-          <div id="groups"></div>
-        </details>
+
         <button id="reset" class="reset" type="button">Reset settings</button>
       </section>
+      <section id="style-settings" aria-labelledby="styles-title">
+        <h2 id="styles-title">Component styles</h2>
+        <p>Override one group at a time.</p>
+        <div id="groups"></div>
+      </section>
+      <div id="browser-controls">
+        <div id="motion-settings" hidden>
+          <label for="scene">Motion example</label
+          ><select id="scene"></select>
+        </div>
+        <div id="component-settings" hidden>
+          <label for="group">Widget group</label
+          ><select id="group"></select>
+        </div>
+      </div>
     </template>
   </body>
 </html>
