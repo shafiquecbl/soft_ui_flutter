@@ -701,7 +701,7 @@ dialog::backdrop {
   margin-bottom: 6px;
 }
 main {
-  grid-template-columns: minmax(230px, 345px) minmax(330px, 1fr) minmax(
+  grid-template-columns: minmax(230px, 350px) minmax(330px, 1fr) minmax(
       205px,
       270px
     );
