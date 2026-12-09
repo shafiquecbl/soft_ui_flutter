@@ -130,7 +130,8 @@ abstract final class SoftSurfaceTheme {
             : seededColorScheme(brightness, seed, style));
     final palette = AppColors(
       colorScheme,
-      isPreset: exactScheme == null && seed == null,
+      usesPresetSurfaces: exactScheme == null,
+      usesPresetAccent: exactScheme == null && seed == null,
       style: style,
       preset: settings.preset,
     );
@@ -140,7 +141,7 @@ abstract final class SoftSurfaceTheme {
     final sliders = sliderTheme(
       colorScheme,
       typography.labelMedium!,
-      usePresetAccent: palette.isPreset,
+      usePresetAccent: palette.usesPresetAccent,
     );
     final card = cardTheme(palette);
     final field = inputDecorationTheme(

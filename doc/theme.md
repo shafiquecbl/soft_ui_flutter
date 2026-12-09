@@ -6,7 +6,7 @@ Chip labels, segmented options, menu commands and Material editing actions use t
 |---|---|
 | `preset` | `ThemePreset.studio` pairs outlined records with soft controls. `ThemePreset.outlined` adds outlined neutral icon actions, chips and search. Both preserve primary, tonal and elevated button roles and the active tab treatment. `ThemePreset.flat` gives ordinary records the page color and keeps fields filled. `ThemePreset.layered` pairs contrasting cards with fine edges. `ThemePreset.softSurface` and `ThemePreset.tonal` are also available. Use `ThemeSettings(preset: ThemePreset.outlined)` for either brightness. |
 | `surfaceStyle` | `SurfaceStyle.soft` (default) places light cards on a grey page. `SurfaceStyle.outlined` gives records a fine edge and keeps idle filters softly filled. `SurfaceStyle.tonal` places light grey records on a white page. Each style has a dark palette. |
-| `seedColor`, `lightScheme`, `darkScheme` | A seed generates both palettes. An explicit scheme takes precedence for its brightness. |
+| `seedColor`, `lightScheme`, `darkScheme` | A seed generates light and dark brand accents. The selected preset retains its page, card, field, and menu surfaces. An explicit scheme takes precedence for its brightness. |
 | `fontFamily`, `textTheme` | Replace Poppins or override individual type roles. Supply font assets for additional families in the consuming app. |
 | `density` | Comfortable or compact control and content padding. Primary actions preserve their touch height. |
 | `pressFeedback` | Enables additional press ink, hover and focus feedback. |

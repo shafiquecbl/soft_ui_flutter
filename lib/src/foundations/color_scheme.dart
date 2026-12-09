@@ -8,12 +8,25 @@ ColorScheme seededColorScheme(
   SurfaceStyle style,
 ) {
   final scheme = ColorScheme.fromSeed(seedColor: seed, brightness: brightness);
-  if (style != SurfaceStyle.tonal) return scheme;
-  return scheme.copyWith(
-    surface: brightness == Brightness.light
-        ? scheme.surfaceContainerLowest
-        : scheme.surface,
-    surfaceContainerLow: scheme.surfaceContainer,
+  return presetColorScheme(brightness, style).copyWith(
+    primary: scheme.primary,
+    onPrimary: scheme.onPrimary,
+    primaryContainer: scheme.primaryContainer,
+    onPrimaryContainer: scheme.onPrimaryContainer,
+    primaryFixed: scheme.primaryFixed,
+    primaryFixedDim: scheme.primaryFixedDim,
+    onPrimaryFixed: scheme.onPrimaryFixed,
+    onPrimaryFixedVariant: scheme.onPrimaryFixedVariant,
+    inversePrimary: scheme.inversePrimary,
+    secondary: scheme.secondary,
+    onSecondary: scheme.onSecondary,
+    secondaryContainer: scheme.secondaryContainer,
+    onSecondaryContainer: scheme.onSecondaryContainer,
+    secondaryFixed: scheme.secondaryFixed,
+    secondaryFixedDim: scheme.secondaryFixedDim,
+    onSecondaryFixed: scheme.onSecondaryFixed,
+    onSecondaryFixedVariant: scheme.onSecondaryFixedVariant,
+    surfaceTint: scheme.surfaceTint,
   );
 }
 

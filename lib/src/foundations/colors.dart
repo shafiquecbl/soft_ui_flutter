@@ -6,13 +6,15 @@ import 'theme_settings.dart';
 final class AppColors {
   const AppColors(
     this.scheme, {
-    required this.isPreset,
+    required this.usesPresetSurfaces,
+    required this.usesPresetAccent,
     required this.style,
     this.preset,
   });
 
   final ColorScheme scheme;
-  final bool isPreset;
+  final bool usesPresetSurfaces;
+  final bool usesPresetAccent;
   final SurfaceStyle style;
   final ThemePreset? preset;
   bool get outlined => style == SurfaceStyle.outlined;
@@ -43,48 +45,51 @@ final class AppColors {
   Color get divider => scheme.outline;
   Color get hint => scheme.onSurfaceVariant;
   Color get text => scheme.onSurface;
-  Color get shadow => isPreset ? Colors.transparent : scheme.shadow;
-  Color get disabled => isPreset
+  Color get shadow => usesPresetSurfaces ? Colors.transparent : scheme.shadow;
+  Color get disabled => usesPresetSurfaces
       ? (_dark ? const Color(0xFF959D97) : const Color(0xFF777E78))
       : scheme.onSurface.withValues(alpha: .38);
-  Color get icon => isPreset
+  Color get icon => usesPresetSurfaces
       ? (_dark ? const Color(0xFFE7ECE8) : const Color(0xFF242A25))
       : scheme.onSurface;
 
-  Color get fieldError => isPreset
+  Color get fieldError => usesPresetSurfaces
       ? (_dark ? const Color(0xFFFFB4AB) : const Color(0xFF9D3228))
       : scheme.error;
-  Color get fieldFocus => isPreset ? scheme.secondary : scheme.primary;
+  Color get fieldFocus => usesPresetAccent ? scheme.secondary : scheme.primary;
 
-  Color get radioSelectedFill => isPreset
+  Color get radioSelectedFill => usesPresetAccent
       ? (_dark ? const Color(0xFFD3F6B5) : const Color(0xFFE6FBD6))
       : scheme.primaryContainer;
   Color get radioSelectedOutline =>
-      isPreset ? const Color(0xFF128511) : scheme.primary;
-  Color get radioOutline => isPreset
+      usesPresetAccent ? const Color(0xFF128511) : scheme.primary;
+  Color get radioOutline => usesPresetSurfaces
       ? (_dark ? const Color(0xFFDCDEE0) : const Color(0xFF85868C))
       : scheme.outline;
   Color get checkOutline =>
-      isPreset ? scheme.onSecondaryContainer : scheme.primary;
-  Color get switchThumb => isPreset ? Colors.white : scheme.outline;
+      usesPresetAccent ? scheme.onSecondaryContainer : scheme.primary;
+  Color get switchThumb => usesPresetSurfaces ? Colors.white : scheme.outline;
 
-  Color get snackBar => isPreset
+  Color get snackBar => usesPresetSurfaces
       ? (_dark ? overlaySurface : const Color(0xFF292D2A))
       : scheme.inverseSurface;
   Color get tooltip =>
-      isPreset ? const Color(0xFF373B39) : scheme.inverseSurface;
-  Color get onOverlay => isPreset ? Colors.white : scheme.onInverseSurface;
-  Color get overlayAction => isPreset ? scheme.primary : scheme.inversePrimary;
+      usesPresetSurfaces ? const Color(0xFF373B39) : scheme.inverseSurface;
+  Color get onOverlay =>
+      usesPresetSurfaces ? Colors.white : scheme.onInverseSurface;
+  Color get overlayAction => usesPresetAccent || (usesPresetSurfaces && _dark)
+      ? scheme.primary
+      : scheme.inversePrimary;
   Color get sheetBarrier =>
-      isPreset ? Colors.black54 : scheme.scrim.withValues(alpha: .54);
+      usesPresetSurfaces ? Colors.black54 : scheme.scrim.withValues(alpha: .54);
 
   Color get navigationIndicatorInk =>
-      isPreset ? scheme.secondary : scheme.onSecondaryContainer;
+      usesPresetAccent ? scheme.secondary : scheme.onSecondaryContainer;
   Color get chipSelected =>
-      isPreset && !_dark ? scheme.primary : scheme.secondaryContainer;
+      usesPresetAccent && !_dark ? scheme.primary : scheme.secondaryContainer;
   Color get selectionInk =>
-      isPreset ? scheme.onSurface : scheme.onSecondaryContainer;
-  Color get pickerSelection => isPreset
+      usesPresetAccent ? scheme.onSurface : scheme.onSecondaryContainer;
+  Color get pickerSelection => usesPresetAccent
       ? Color.alphaBlend(
           scheme.primary.withValues(alpha: .25),
           scheme.secondaryContainer,

@@ -46,9 +46,10 @@ void main() {
             seedColor: seed,
             brightness: brightness,
           );
-          expect(theme.colorScheme, scheme);
-          expect(theme.scaffoldBackgroundColor, scheme.surface);
-          expect(theme.cardTheme.color, scheme.surfaceContainerLow);
+          final original = build();
+          expect(theme.colorScheme.primary, scheme.primary);
+          expect(theme.scaffoldBackgroundColor, original.scaffoldBackgroundColor);
+          expect(theme.cardTheme.color, original.cardTheme.color);
           expect(
             theme.radioTheme.backgroundColor!.resolve(selected),
             scheme.primaryContainer,
@@ -79,7 +80,7 @@ void main() {
           );
           expect(
             theme.inputDecorationTheme.errorBorder!.borderSide.color,
-            scheme.error,
+            original.inputDecorationTheme.errorBorder!.borderSide.color,
           );
           expect(
             theme.chipTheme.color!.resolve(selected),
@@ -96,12 +97,15 @@ void main() {
             theme.navigationRailTheme.selectedIconTheme!.color,
             scheme.onSecondaryContainer,
           );
-          expect(theme.snackBarTheme.backgroundColor, scheme.inverseSurface);
+          expect(theme.snackBarTheme.backgroundColor, original.snackBarTheme.backgroundColor);
           expect(
             theme.snackBarTheme.contentTextStyle!.color,
-            scheme.onInverseSurface,
+            original.snackBarTheme.contentTextStyle!.color,
           );
-          expect(theme.snackBarTheme.actionTextColor, scheme.inversePrimary);
+          expect(
+            contrast(theme.snackBarTheme.actionTextColor!, theme.snackBarTheme.backgroundColor!),
+            greaterThanOrEqualTo(4.5),
+          );
           expect(
             contrast(scheme.onPrimaryContainer, scheme.primaryContainer),
             greaterThanOrEqualTo(4.5),
@@ -217,8 +221,8 @@ void main() {
     expect(light.sliderTheme.activeTrackColor, exact.primary);
     final dark = AppMaterialTheme.dark(settings: settings);
     expect(
-      dark.colorScheme,
-      ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark),
+      dark.colorScheme.primary,
+      ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark).primary,
     );
     final darkOnly = ThemeSettings(darkScheme: dark.colorScheme);
     expect(

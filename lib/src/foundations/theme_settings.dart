@@ -80,6 +80,7 @@ final class ThemeSettings {
   final double? radius;
   final ThemePreset preset;
   SurfaceStyle get surfaceStyle => preset.surfaceStyle;
+  /// Recolors brand accents while preserving the preset’s surfaces and neutrals.
   final Color? seedColor;
   final ColorScheme? lightScheme;
   final ColorScheme? darkScheme;

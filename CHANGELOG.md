@@ -1,3 +1,8 @@
+## 1.2.2
+
+- A custom seed now changes brand accents while preserving the selected preset’s page, card, field and menu surfaces in light and dark mode. Explicit color schemes still take precedence.
+- The package gallery now opens with a scrolling widget showcase.
+
 ## 1.2.1
 
 - Dropdown values now use the same compact type as menu commands. All four dropdown constructors respect explicit text styles.

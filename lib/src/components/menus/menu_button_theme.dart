@@ -18,7 +18,7 @@ MenuButtonThemeData menuButtonTheme(AppColors palette, TextStyle label) {
         WidgetState.focused: colors.secondaryContainer,
         WidgetState.hovered: colors.surfaceContainerHighest,
       }),
-      foregroundColor: !palette.isPreset
+      foregroundColor: !palette.usesPresetAccent
           ? WidgetStateProperty.fromMap({
               WidgetState.disabled: null,
               WidgetState.selected: colors.onSecondaryContainer,

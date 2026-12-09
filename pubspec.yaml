@@ -10,13 +10,15 @@ topics:
   - theme
   - design-system
 screenshots:
+  - description: A scrolling showcase of the themed Material controls, menus and data views from the launch video.
+    path: media/widget-showcase.gif
   - description: The same Folio Work screen in six light presets, showing the task queue, period selector and navigation.
     path: media/presets-light.webp
   - description: The six presets in dark mode, showing surface contrast, card edges and selected controls.
     path: media/presets-dark.webp
   - description: Cards, controls, fields, tabs and open menus compared across component finishes on the same base theme.
     path: media/component-styles.webp
-version: 1.2.1
+version: 1.2.2
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.1"

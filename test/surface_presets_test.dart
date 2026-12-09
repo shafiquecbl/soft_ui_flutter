@@ -6,6 +6,22 @@ void main() {
   for (final brightness in Brightness.values) {
     final light = brightness == Brightness.light;
     final build = light ? SoftSurfaceTheme.light : SoftSurfaceTheme.dark;
+    for (final preset in ThemePreset.values) {
+      test('${preset.name} keeps its surfaces with a brand seed in ${brightness.name}', () {
+        final base = build(settings: ThemeSettings(preset: preset));
+        final branded = build(settings: ThemeSettings(preset: preset, seedColor: Colors.teal));
+        expect(branded.colorScheme.primary, isNot(base.colorScheme.primary));
+        expect(branded.scaffoldBackgroundColor, base.scaffoldBackgroundColor);
+        expect(branded.cardTheme.color, base.cardTheme.color);
+        expect(branded.cardTheme.shape, base.cardTheme.shape);
+        expect(branded.inputDecorationTheme.fillColor, base.inputDecorationTheme.fillColor);
+        expect(branded.popupMenuTheme.color, base.popupMenuTheme.color);
+        expect(branded.shadowColor, base.shadowColor);
+        expect(branded.colorScheme.outline, base.colorScheme.outline);
+        expect(branded.colorScheme.onSurface, base.colorScheme.onSurface);
+        expect(branded.colorScheme.error, base.colorScheme.error);
+      });
+    }
     for (final style in [SurfaceStyle.outlined, SurfaceStyle.tonal]) {
       final outlined = style == SurfaceStyle.outlined;
       group('${style.name} ${brightness.name}', () {
@@ -225,10 +241,11 @@ void main() {
             seedColor: seed,
           ),
         );
-        expect(generated.cardColor, source.surfaceContainer);
+        final original = build(settings: ThemeSettings(surfaceStyle: SurfaceStyle.tonal));
+        expect(generated.cardColor, original.cardColor);
         expect(
           generated.scaffoldBackgroundColor,
-          light ? source.surfaceContainerLowest : source.surface,
+          original.scaffoldBackgroundColor,
         );
         final exact = build(
           settings: ThemeSettings(
